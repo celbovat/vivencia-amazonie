@@ -220,6 +220,13 @@ CS = {
     "lide.yube.role": "čtvrtý syn náčelnice",
     "lide.yube.p": "Čtvrtý syn náčelnice. Pracuje s léčivými rostlinami, vede rituály, "
                    "dělá tradiční umění a zpívá.",
+    "lide.chico.jmeno": "Chico Bento",
+    "lide.chico.role": "syn pajého Txana Tuin",
+    "lide.chico.p": "Syn velkého pajého Txana Tuin, jednoho z nejsilnějších šamanů "
+                    "v oblasti. Od otce se naučil vařit medicínu, vést ceremonie, "
+                    "aplikovat kambo a modlit se hlubokými léčivými modlitbami. "
+                    "Samotným procesem vaření medicíny nás provede on. Patří k těm, "
+                    "kdo nám otevírají duchovní svět Huni Kuin.",
     "pruvodci.nadpis": "Kdo vás bude v džungli doprovázet",
     "pruvodci.karolina.role": "průvodkyně",
     "pruvodci.tereza.role": "průvodkyně",
@@ -667,6 +674,14 @@ EN = {
     "lide.yube.role": "fourth son of the chief",
     "lide.yube.p": "The chief's fourth son. He works with medicinal plants, leads "
                    "rituals, makes traditional art and sings.",
+    "lide.chico.jmeno": "Chico Bento",
+    "lide.chico.role": "son of pajé Txana Tuin",
+    "lide.chico.p": "Son of the great pajé Txana Tuin, one of the most powerful "
+                    "shamans in the region. From his father he learned to cook the "
+                    "medicine, guide the ceremony, apply Kambo and make deep healing "
+                    "prayers. He will guide us through the process of making the "
+                    "medicine himself. He is one of those who open the spiritual "
+                    "world of the Huni Kuin to us.",
     "pruvodci.nadpis": "Who will accompany you in the jungle",
     "pruvodci.karolina.role": "guide",
     "pruvodci.tereza.role": "guide",

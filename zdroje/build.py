@@ -269,7 +269,7 @@ def program():
         for d in PROGRAM)
 
 
-LIDE = ["tamani", "shane", "yube"]
+LIDE = ["tamani", "shane", "yube", "chico"]
 
 
 def lide():
