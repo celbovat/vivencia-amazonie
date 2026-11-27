@@ -676,7 +676,7 @@ EN = {
     "lide.chico.role": "son of pajé Txana Tuin",
     "lide.chico.p": "Son of the great pajé Txana Tuin, one of the most powerful "
                     "shamans in the region. From his father he learned to prepare the "
-                    "medicine, guide the ceremony, apply Kambo and prepare deep healing "
+                    "medicine, guide the ceremony, apply Kambo and offer deep healing "
                     "prayers.",
     "pruvodci.nadpis": "Who will accompany you in the jungle",
     "pruvodci.karolina.role": "guide",
