@@ -675,7 +675,7 @@ EN = {
     "lide.chico.jmeno": "Chico Bento",
     "lide.chico.role": "son of pajé Txana Tuin",
     "lide.chico.p": "Son of the great pajé Txana Tuin, one of the most powerful "
-                    "shamans in the region. From his father he learned to cook the "
+                    "shamans in the region. From his father he learned to prepare the "
                     "medicine, guide the ceremony, apply Kambo and prepare deep healing "
                     "prayers.",
     "pruvodci.nadpis": "Who will accompany you in the jungle",
