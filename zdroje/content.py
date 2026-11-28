@@ -221,10 +221,11 @@ CS = {
     "lide.yube.p": "Čtvrtý syn náčelnice. Pracuje s léčivými rostlinami, vede rituály, "
                    "dělá tradiční umění a zpívá.",
     "lide.chico.jmeno": "Chico Bento",
-    "lide.chico.role": "syn pajého Txana Tuin",
-    "lide.chico.p": "Syn velkého pajého Txana Tuin, jednoho z nejsilnějších šamanů "
+    "lide.chico.role": "léčitel",
+    "lide.chico.p": "Léčitel a syn velkého pajého Txana Tuin, jednoho z nejsilnějších šamanů "
                     "v oblasti. Od otce se naučil vařit medicínu, vést ceremonie, "
-                    "aplikovat kambo a modlit se hlubokými léčivými modlitbami.",
+                    "aplikovat kambo a modlit se hlubokými léčivými modlitbami. "
+                    "Připravuje tu nejlepší medicínu.",
     "pruvodci.nadpis": "Kdo vás bude v džungli doprovázet",
     "pruvodci.karolina.role": "průvodkyně",
     "pruvodci.tereza.role": "průvodkyně",
@@ -673,11 +674,11 @@ EN = {
     "lide.yube.p": "The chief's fourth son. He works with medicinal plants, leads "
                    "rituals, makes traditional art and sings.",
     "lide.chico.jmeno": "Chico Bento",
-    "lide.chico.role": "son of pajé Txana Tuin",
-    "lide.chico.p": "Son of the great pajé Txana Tuin, one of the most powerful "
+    "lide.chico.role": "healer",
+    "lide.chico.p": "A healer and son of the great pajé Txana Tuin, one of the most powerful "
                     "shamans in the region. From his father he learned to prepare the "
                     "medicine, guide the ceremony, apply Kambo and offer deep healing "
-                    "prayers.",
+                    "prayers. He prepares the finest medicine.",
     "pruvodci.nadpis": "Who will accompany you in the jungle",
     "pruvodci.karolina.role": "guide",
     "pruvodci.tereza.role": "guide",
