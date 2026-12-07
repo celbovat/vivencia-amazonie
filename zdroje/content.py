@@ -220,7 +220,7 @@ CS = {
     "lide.yube.role": "čtvrtý syn náčelnice",
     "lide.yube.p": "Čtvrtý syn náčelnice. Pracuje s léčivými rostlinami, vede rituály, "
                    "dělá tradiční umění a zpívá.",
-    "lide.chico.jmeno": "Chico Bento",
+    "lide.chico.jmeno": "Tete Burê",
     "lide.chico.role": "léčitel",
     "lide.chico.p": "Léčitel a syn velkého pajého Txana Tuin, jednoho z nejsilnějších šamanů "
                     "v oblasti. Od otce se naučil vařit medicínu, vést ceremonie, "
@@ -673,7 +673,7 @@ EN = {
     "lide.yube.role": "fourth son of the chief",
     "lide.yube.p": "The chief's fourth son. He works with medicinal plants, leads "
                    "rituals, makes traditional art and sings.",
-    "lide.chico.jmeno": "Chico Bento",
+    "lide.chico.jmeno": "Tete Burê",
     "lide.chico.role": "healer",
     "lide.chico.p": "A healer and son of the great pajé Txana Tuin, one of the most powerful "
                     "shamans in the region. From his father he learned to prepare the "
