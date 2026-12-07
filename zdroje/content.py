@@ -926,7 +926,7 @@ EN = {
 # nebo ?from=peru (QR z peruanskych letaku a decku), na bezne strance po ni
 # neni ani stopa. Je jen anglicky: vezme se EN a tyhle klice ho prepisou.
 # Last minute sleva (7. 12. 2026): 2 550 USD misto 2 850, puvodni cena zustava
-# preskrtnuta. Na cestu se zasvecenim Hapaya se sleva NEvztahuje, zustava 2 930.
+# preskrtnuta. Sleva plati na zakladni cenu, priplatek za Hapaya zustava +80 USD: 2 550 + 80 = 2 630.
 # Zakladni cena 2 850 USD, Hapaya +80 USD a studium 1 350 USD jako v unorove peruanske vyprave. Cislo uctu na web nepatri,
 # posila se az po hovoru, stejne jako v ceske verzi.
 PE = {
@@ -955,11 +955,11 @@ PE = {
                       "out your own travel insurance with medical expenses coverage.",
     "hloubka.meka.cena": "USD 1,350",
     "hloubka.hapaya.cena": "+ USD 80",
-    "hloubka.hapaya.pozn": "Price of the journey with the initiation: USD 2,930.",
+    "hloubka.hapaya.pozn": "Price of the journey with the initiation: USD 2,630 (USD 2,550 + USD 80).",
     "cena.hlavni.popis": "<strong class=\"cenovka__sleva\">Last minute discount</strong> "
                          "Basic price, transport from Puerto Maldonado and back included",
     "cena.hlavni": "<s>USD 2,850</s> USD 2,550",
-    "cena.hapaya": "USD 2,930",
+    "cena.hapaya": "USD 2,630",
     "cena.letenka.popis": "Travel to Puerto Maldonado, you arrange it yourself",
     "cena.letenka": "Not included",
     "cena.vcene.1": "all transport from Puerto Maldonado (Peru) and back",
