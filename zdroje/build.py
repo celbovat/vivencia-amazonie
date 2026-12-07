@@ -978,7 +978,7 @@ def sestav():
         # ---- pas faktu ----------------------------------------------------
         f_kdy=txt("fakt.kdy", "dt"), f_kdy_v=txt("fakt.kdy.v", "dd"),
         f_kde=txt("fakt.kde", "dt"), f_kde_v=txt("fakt.kde.v", "dd"),
-        f_cena=txt("fakt.cena", "dt"), f_cena_v=txt("fakt.cena.v", "dd"),
+        f_cena=txt("fakt.cena", "dt"), f_cena_v=txt("fakt.cena.v", "dd", html=True),
 
         # ---- 2. kam jedeme ------------------------------------------------
         kam_nadpis=txt("kam.nadpis", "h2", "nadpis-sekce"),
@@ -1025,8 +1025,8 @@ def sestav():
         ohlas_kdo=CS["ohlas.kdo"],
         ikona_ig=IKONA_IG,
         cena_nadpis=txt("cenaprih.nadpis", "h2", "nadpis-sekce"),
-        cena_hlavni_popis=txt("cena.hlavni.popis", "span", "cenovka__popis"),
-        cena_hlavni=txt("cena.hlavni", "span", "cenovka__castka"),
+        cena_hlavni_popis=txt("cena.hlavni.popis", "span", "cenovka__popis", html=True),
+        cena_hlavni=txt("cena.hlavni", "span", "cenovka__castka", html=True),
         cena_letenka_popis=txt("cena.letenka.popis", "span", "cenovka__popis"),
         cena_letenka=txt("cena.letenka", "span", "cenovka__castka"),
         vcene_nadpis=txt("cena.vcene.nadpis", "h3"),

@@ -112,10 +112,11 @@ a { color: inherit; }
 .pristav--reka .pristav__km { color: var(--green); }
 .pristav--reka .pristav__km b { color: #7A4F2B; }
 .pristav--reka .pristav__preskoc {
-  border-color: rgba(31, 60, 54, 0.45);
-  color: var(--green);
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--cream);
 }
-.pristav--reka .pristav__preskoc:hover { border-color: var(--orange); color: var(--orange); }
+.pristav--reka .pristav__preskoc:hover { border-color: var(--orange); background: var(--orange); color: #fff; }
 /* návod i potvrzení naklánění leží dole na hnědé řece, ne na světlé obloze:
    tmavě zelená na ní skoro nebyla vidět */
 .pristav--reka .pristav__navod { color: var(--cream); text-shadow: 0 1px 6px rgba(22, 44, 40, 0.6); }
@@ -174,20 +175,23 @@ a { color: inherit; }
 .pristav--reka .pristav__ovladace .zvuk { border-color: rgba(31, 60, 54, 0.45); color: var(--green); }
 .pristav--reka .pristav__ovladace .zvuk[aria-pressed="true"] { color: #7A4F2B; border-color: #7A4F2B; }
 
+/* Přeskočení hry má být vidět na první pohled: plné tlačítko, ne tenký
+   obrys. Kdo hrát nechce, nesmí ho hledat. */
 .pristav__preskoc {
   pointer-events: auto;
   font-family: var(--font);
-  font-size: 0.82rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 0.55rem 1.1rem;
-  border: 2px solid rgba(255, 242, 217, 0.5);
+  letter-spacing: 0.03em;
+  padding: 0.8rem 1.6rem;
+  border: 2px solid var(--cream);
   border-radius: 999px;
-  background: transparent;
-  color: var(--cream);
+  background: var(--cream);
+  color: var(--green);
   cursor: pointer;
+  box-shadow: 0 4px 14px rgba(22, 44, 40, 0.3);
 }
-.pristav__preskoc:hover { border-color: var(--orange); color: var(--orange); }
+.pristav__preskoc:hover { border-color: var(--orange); background: var(--orange); color: #fff; }
 
 .pristav__spodek {
   position: absolute;
@@ -1143,6 +1147,23 @@ a { color: inherit; }
 .cenovka__popis { line-height: 1.4; }
 .cenovka__castka { font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
 .cenovka__radek--hlavni .cenovka__castka { color: var(--yellow); font-size: 1.5rem; }
+/* Sleva: původní cena přeškrtnutá a menší nad novou, štítek nad popisem. */
+.cenovka__castka s {
+  display: block;
+  font-size: 0.62em;
+  font-weight: 500;
+  color: var(--cream);
+  opacity: 0.75;
+  text-align: right;
+}
+.cenovka__sleva {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
 
 .sloupce { display: grid; gap: 1.6rem; margin-top: 1.8rem; }
 @media (min-width: 44rem) { .sloupce { grid-template-columns: 1fr 1fr; gap: 2rem; } }
@@ -1768,7 +1789,7 @@ a { color: inherit; }
   .jazyk { gap: 0.25rem; }
   .bod { width: 44px; height: 44px; }
   .chip { min-height: 44px; }
-  .pristav__preskoc { min-height: 44px; }
+  .pristav__preskoc { min-height: 50px; }
 }
 
 /* Popisky pod 12 px se na telefonu čtou špatně. Zvedají se jen ty nejmenší
@@ -1801,9 +1822,9 @@ a { color: inherit; }
   }
   .pristav__preskoc {
     white-space: nowrap;
-    font-size: 0.72rem;
-    padding: 0.5rem 0.85rem;
-    letter-spacing: 0.04em;
+    font-size: 0.95rem;
+    padding: 0.7rem 1.25rem;
+    letter-spacing: 0.02em;
   }
 }
 

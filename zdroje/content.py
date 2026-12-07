@@ -925,10 +925,13 @@ EN = {
 # Peruanska varianta. Otevre se jen pres journey.curadafloresta.org/peru
 # nebo ?from=peru (QR z peruanskych letaku a decku), na bezne strance po ni
 # neni ani stopa. Je jen anglicky: vezme se EN a tyhle klice ho prepisou.
+# Last minute sleva (7. 12. 2026): 2 550 USD misto 2 850, puvodni cena zustava
+# preskrtnuta. Hapaya +80 USD se pricita ke zlevnene cene (2 630).
 # Zakladni cena 2 850 USD, Hapaya +80 USD a studium 1 350 USD jako v unorove peruanske vyprave. Cislo uctu na web nepatri,
 # posila se az po hovoru, stejne jako v ceske verzi.
 PE = {
-    "fakt.cena.v": "USD 2,850, transport from Puerto Maldonado included",
+    "fakt.cena.v": "<s>USD 2,850</s> USD 2,550 last minute, transport from Puerto "
+                   "Maldonado included",
     "hero.mapa.a": "Puerto Maldonado",
     "hero.mapa.b": "4 changes",
     "hero.mapa.alt": "The journey from Puerto Maldonado in Peru to the village of Chico "
@@ -952,10 +955,11 @@ PE = {
                       "out your own travel insurance with medical expenses coverage.",
     "hloubka.meka.cena": "USD 1,350",
     "hloubka.hapaya.cena": "+ USD 80",
-    "hloubka.hapaya.pozn": "Price of the journey with the initiation: USD 2,930.",
-    "cena.hlavni.popis": "Basic price, transport from Puerto Maldonado and back included",
-    "cena.hlavni": "USD 2,850",
-    "cena.hapaya": "USD 2,930",
+    "hloubka.hapaya.pozn": "Price of the journey with the initiation: USD 2,630.",
+    "cena.hlavni.popis": "<strong class=\"cenovka__sleva\">Last minute discount</strong> "
+                         "Basic price, transport from Puerto Maldonado and back included",
+    "cena.hlavni": "<s>USD 2,850</s> USD 2,550",
+    "cena.hapaya": "USD 2,630",
     "cena.letenka.popis": "Travel to Puerto Maldonado, you arrange it yourself",
     "cena.letenka": "Not included",
     "cena.vcene.1": "all transport from Puerto Maldonado (Peru) and back",
