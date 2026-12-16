@@ -13,6 +13,8 @@ Ceny v anglictine jsou v dolarech, protoze tak je ma anglicka brozura.
 PROGRAM = ["u1", "u2", "u3", "u4", "u5", "u6"]
 
 CS = {
+    "ceka.ceremonie.h": "Tradiční ceremonie",
+    "ceka.ceremonie.p": "Zúčastníme se tradičních ceremonií Huni Kuin. Účast je vždy dobrovolná.",
     "ceka.let.p": "Prales, který je domovem a učitelem místních lidí již po staletí.",
     "ceka.ohen.p": "Tradiční i novodobé modlitby a písně kmene. Zapojit se může každý.",
     "mapa.stat": "Jordão, stát Acre, u hranic s Peru",
@@ -277,6 +279,8 @@ CS = {
 }
 
 EN = {
+    "ceka.ceremonie.h": "Traditional ceremonies",
+    "ceka.ceremonie.p": "We'll take part in traditional Huni Kuin ceremonies. Taking part is always voluntary.",
     "ceka.reka.p": "The river is the only way to the village. We'll also join in traditional fishing.",
     "ceka.samauma.p": "We'll visit the Samaúma, one of the tallest trees near the village. The Huni Kuin believe it is home to many spirits and hold it in deep reverence.",
     "ceka.jidlo.p": "Together we'll taste traditional dishes such as local cassava, green bananas, peanuts and fish.",

@@ -1128,7 +1128,7 @@ def unor_klice():
                 txt("ceka.%s.h" % k, "h3"), txt("ceka.%s.p" % k, "p"))
             for k, obr in (("tance", "tance"), ("samauma", "samauma"), ("lazen", "lazen"),
                            ("reka", "reka"), ("jidlo", "jidlo"), ("koralky", "koralky"),
-                           ("ohen", "vecer"), ("rano", "rano"), ("letadlo", "letadlo"), ("let", "let"))),
+                           ("ceremonie", "ceremonie"), ("ohen", "vecer"), ("rano", "rano"), ("letadlo", "letadlo"), ("let", "let"))),
         ceka_zpet=CS["ceka.zpet"], ceka_dal=CS["ceka.dal"],
         cena_platby=CS["cena.platby"],
         rodina_nadpis=txt("rodina.nadpis", "h3", "rodina"),
