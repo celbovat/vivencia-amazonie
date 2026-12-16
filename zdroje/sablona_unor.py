@@ -502,6 +502,8 @@ SKRIPT = """
     if (!c || !c.getContext || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var g = c.getContext("2d"), kresba = null, zije = null, veta = 0, rec = document.getElementById("had-rec");
     var POPRVE = 14000, MEZI = 55000;
+    /* na telefonu se stranka projede rychleji, had proto vyleze driv a casteji */
+    if (document.documentElement.clientWidth < 700) { POPRVE = 6000; MEZI = 30000; }
     /* ?had v adrese: ukazka, vyleze hned a vraci se po chvili */
     if (/[?&]had\\b/.test(location.search)) { POPRVE = 1500; MEZI = 4000; }
     function pozdeji(ms) { setTimeout(vyraz, ms); }
