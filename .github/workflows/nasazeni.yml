@@ -36,6 +36,12 @@ jobs:
           python3 build.py
           cp vivencia.html ../index.html
 
+      # Unorova vyprava na stejne kostre. Stavi se az po prosincove a do
+      # vlastni slozky unor/, takze si navzajem nesahaji na media.
+      - name: Sestavit únorovou stránku
+        working-directory: zdroje
+        run: VYPRAVA=unor python3 build.py
+
       - name: Commitnout index.html, pokud se změnil
         run: |
           if git diff --quiet -- index.html; then
@@ -56,6 +62,8 @@ jobs:
           mkdir -p dist
           cp index.html nahled.jpg _headers _redirects dist/
           cp -r media dist/media
+          cp -r unor dist/unor
+          cp nahled-unor.jpg dist/unor/nahled.jpg
 
       - name: Nasadit na Cloudflare Pages
         id: nasazeni
@@ -72,5 +80,6 @@ jobs:
             echo ""
             echo "- Cloudflare: ${{ steps.nasazeni.outputs.deployment-url }}"
             echo "- Živě: https://journey.curadafloresta.org/"
+            echo "- Únor: https://journey.curadafloresta.org/unor/"
             echo "- Velikost index.html: $(( $(wc -c < dist/index.html) / 1024 )) kB"
           } >> "$GITHUB_STEP_SUMMARY"

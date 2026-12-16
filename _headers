@@ -11,7 +11,14 @@
 /media/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Totez pro unorovou stranku, ktera ma vlastni slozku media.
+/unor/media/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Nahled odkazu si tahaji roboti WhatsAppu a spol., otisk v nazvu nema
 # (adresa je v og:image natvrdo), tak jen rozumne dlouho.
 /nahled.jpg
+  Cache-Control: public, max-age=86400
+
+/unor/nahled.jpg
   Cache-Control: public, max-age=86400

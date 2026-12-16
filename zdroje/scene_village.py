@@ -21,6 +21,17 @@ CREAM = "#FFF2D9"
 YELLOW = "#F8BC4C"
 ORANGE = "#ED6E2C"
 
+# Unorova stranka kresli stejnou vesnici za svitani: siluety v tyrkysu reky,
+# zem v barve rozbresku a slunce nad kopcem. Prosincova zustava, jak byla.
+import os as _os
+RANO = _os.environ.get("VYPRAVA") == "unor"
+if RANO:
+    GREEN = "#2C544D"
+    GREEN_MID = "#528E82"
+    TEAL = "#F3C56B"
+    YELLOW = "#ED6E2C"
+    ORANGE = "#B8501A"
+
 out = []
 add = out.append
 
@@ -148,6 +159,12 @@ def jungle(y_base, count, hmin, hmax, fill, opacity=None, x0=-30, x1=W + 30,
 add(f'''<defs>
   <path id="frond" d="M0 0 C 40 -28, 106 -25, 144 0 C 106 25, 40 28, 0 0 Z" />
 </defs>''')
+
+if RANO:
+    add("<!-- vychazejici slunce -->")
+    add('<circle cx="820" cy="186" r="150" fill="#F8BC4C" opacity="0.28" />'
+        '<circle cx="820" cy="186" r="92" fill="#F8BC4C" opacity="0.5" />'
+        '<circle cx="820" cy="186" r="54" fill="#ED6E2C" opacity="0.9" />')
 
 add("<!-- vzdaleny kopec -->")
 add(f'<path d="M0 226 Q 170 172 340 204 Q 500 234 660 192 Q 830 146 1000 196 '

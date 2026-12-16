@@ -15,6 +15,12 @@
 const ODESILATEL = { email: 'hello@curadafloresta.org', name: 'Přihláška z pozvánky' };
 const KOMU = { email: 'hello@curadafloresta.org', name: 'Cura da Floresta' };
 const PREDMET = 'Přihláška: Amazonie 20. 12. 2026 – 3. 1. 2027';
+// Další výpravy na stejné doméně (journey.curadafloresta.org/unor/) posílají
+// v těle `termin`. Bez něj jde o prosincovou stránku, která ho neposílá.
+const TERMINY = {
+  'unor-2027': { predmet: 'Přihláška: Amazonie 3. až 19. 2. 2027', popis: '3. až 19. 2. 2027 (únorová stránka)' },
+};
+export const terminZ = (telo) => TERMINY[orez(telo && telo.termin, 20)] || null;
 
 const orez = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
 
@@ -46,7 +52,9 @@ export function sestavZpravu(telo) {
   // Z peruánské varianty stránky (/peru, ?from=peru): jede z Puerto Maldonado.
   const zPeru = orez(telo.odkud, 10) === 'peru';
 
+  const termin = terminZ(telo);
   const radky = [['Jméno', jmeno], ['E-mail', mail]];
+  if (termin) radky.unshift(['Termín', termin.popis]);
   if (telefon) radky.push(['Telefon', telefon]);
   radky.push(['Hãpaya / Huni Meka', telo.hloubka ? 'ano' : 'ne']);
   radky.push(['Přihláška vyplněna', anglicky ? 'anglicky' : 'česky']);
@@ -109,7 +117,7 @@ export async function onRequestPost({ request, env }) {
         sender: ODESILATEL,
         to: [KOMU],
         replyTo: { email: mail, name: jmeno },
-        subject: `${zPeru ? 'PERU · ' : ''}${PREDMET}: ${jmeno}`,
+        subject: `${zPeru ? 'PERU · ' : ''}${(terminZ(telo) || {}).predmet || PREDMET}: ${jmeno}`,
         textContent,
         htmlContent,
         tags: ['prihlaska-amazonie'],

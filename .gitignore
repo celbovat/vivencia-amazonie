@@ -8,3 +8,5 @@ zdroje/__pycache__/
 dist/
 .wrangler/
 media/
+# unorova stranka se stavi v CI ze zdroju, stejne jako media/
+/unor/

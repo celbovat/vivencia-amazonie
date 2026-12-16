@@ -9,6 +9,35 @@ v brazilském Acre, 20. 12. 2026 až 3. 1. 2027.
 data jsou v něm vložené přímo, takže si stránka při načtení nesahá nikam ven.
 Proto má skoro 3 MB, a proto funguje i bez připojení.
 
+## Únorová výprava
+
+`journey.curadafloresta.org/unor/` je stejná stránka pro výpravu 3. až 19. 2.
+2027. Staví se ze stejných zdrojů:
+
+```bash
+cd zdroje
+VYPRAVA=unor python3 build.py     # vyrobí ../unor/index.html a ../unor/media/
+```
+
+Čím se liší: tělo stránky v `sablona_unor.py`, texty v `content_unor.py`
+(jen klíče, které jsou jinak než v prosinci), fotky v `assets/foto_unor/`
+(stejné jméno jako v `assets/foto/` fotku přebije), video a kresby
+z brandbooku v `assets/unor/` a vzhled ve `styles_unor.css`. Sekce `#cesta`
+drží prosincový styl, jen se jinak proklikává. Plavba lodí se pouští jen přes `?znovu`.
+Mapa Brazílie je v `mapa_brazilie.svg` (obrysy Natural Earth, volné dílo).
+Klikací vesnice je jen v prosinci, v únoru ji nahradil zápisník (`#denik`). Bílé a krémové plochy
+mají papír z brandbooku (`assets/unor/papir.webp`). Na hada se dá kliknout, věty jsou `had.1` až `had.4`.
+Video v „Kam jedeme“ je `assets/unor/prilet.mp4` (DJI_0446, 1,5x zrychlené, bez zvuku), stáhne se až na obrazovce.
+Hudba v únoru je Shaneho Na shupa wakame (`assets/unor/pisen.m4a`, 64 kb/s).
+Galerie „Co vás čeká“ bere fotky `assets/foto_unor/g-*.jpg` (3:4), pořadí je v `unor_klice()`.
+Had z brandbooku (`assets/unor/had-pas.png`) se občas proplazí přes stránku; `?had`
+ho ukáže hned, četnost je v `sablona_unor.py` (`POPRVE`, `MEZI`).
+Brožuru posílá `functions/api/brozura.js` přes stejnou funkci na hlavním webu.
+Únorová stránka nemá sběr e-mailů s losováním ani peruánskou verzi.
+Přihláška z ní posílá `termin: "unor-2027"`, podle toho má e-mail pořadatelům
+jiný předmět a řádek „Termín". Složka `unor/` není v gitu, staví ji CI.
+Náhled odkazu je `nahled-unor.jpg`.
+
 ## Peruánská verze
 
 `journey.curadafloresta.org/peru` (přesměruje se přes `_redirects`) a

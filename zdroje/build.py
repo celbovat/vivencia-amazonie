@@ -7,6 +7,8 @@ import base64
 import hashlib
 import importlib.util
 import json
+import os
+import re
 import pathlib
 import struct
 
@@ -17,7 +19,12 @@ A = HERE / "assets"
 # Duvod: zvuk delal 40 % stranky a stahoval si ho i ten, kdo ho nikdy nepustil,
 # a `loading="lazy"` u fotek nedelalo nic, protoze na data URI neplati.
 # Slozka se generuje pri buildu, v gitu neni - zdrojem zustavaji assets/.
-MEDIA = HERE.parent / "media"
+# Druha vyprava na stejne kostre: `VYPRAVA=unor python3 build.py` postavi
+# unor/index.html s vlastni slozkou media. Bez promenne se stavi prosincova
+# stranka presne jako driv.
+VYPRAVA = os.environ.get("VYPRAVA", "")
+assert VYPRAVA in ("", "unor"), "neznama vyprava: %r" % VYPRAVA
+MEDIA = (HERE.parent / VYPRAVA / "media") if VYPRAVA else HERE.parent / "media"
 
 # Slozka se cisti jednou na zacatku, at se v ni nehromadi assety z minulych
 # buildu (jmena nesou otisk, takze by kazda zmena nechala lezet starou verzi).
@@ -72,6 +79,11 @@ def uloz(jmeno, data):
 def bin_asset(cesta_txt, jmeno):
     """Asset do media/. Bere original, kdyz je po ruce, jinak dekoduje base64."""
     original = A / cesta_txt.replace(".txt", jmeno[jmeno.rfind("."):])
+    # Vyprava muze mit vlastni fotku pod stejnym jmenem v assets/foto_<vyprava>/.
+    if VYPRAVA and cesta_txt.startswith("foto/"):
+        vlastni = A / cesta_txt.replace("foto/", "foto_%s/" % VYPRAVA).replace(".txt", ".jpg")
+        if vlastni.exists():
+            original = vlastni
     data = (original.read_bytes() if original.exists()
             else base64.b64decode((A / cesta_txt).read_text().strip()))
     return uloz(jmeno, data), rozmer(data)
@@ -85,8 +97,24 @@ def modul(jmeno, soubor):
 
 
 C = modul("content", "content.py")
-SV = modul("scene_village", "scene_village.py")
+# Unorova stranka ma vesnici slozenou jinak, viz scene_village_unor.py.
+SV = (modul("scene_village_unor", "scene_village_unor.py")
+      if os.environ.get("VYPRAVA") == "unor"
+      else modul("scene_village", "scene_village.py"))
 CS, EN, PE = C.CS, C.EN, C.PE
+if VYPRAVA == "unor":
+    # Unor prepisuje jen klice, ve kterych se lisi. Peruanska verze pro nej
+    # neni, takze PE zustava prazdne a ?from=peru ukaze bezne anglicke texty.
+    U = modul("content_unor", "content_unor.py")
+    CS, EN, PE = dict(CS, **U.CS), dict(EN, **U.EN), {}
+
+    def predlozky(klic, text):
+        """Jednopismenne predlozky a spojky nesmi zustat viset na konci radku."""
+        if klic.startswith(("prih.predmet", "meta.")):
+            return text
+        return re.sub(r"(?:(?<=[\s(>\u00a0])|^)([ksvzouiaKSVZOUIA]) (?=\S)", "\\1\u00a0", text)
+
+    CS = {k: predlozky(k, v) for k, v in CS.items()}
 
 
 def b64(jmeno):
@@ -109,23 +137,41 @@ def foto(klic, alt_klic, cls="foto", hned=False):
 FONT_EXT = b64("font0-HankenGrotesk.txt")
 FONT_LAT = b64("font1-HankenGrotesk.txt")
 IMG_ZNAK, RM_ZNAK = bin_asset("img-hero__badge.txt", "znak.png")
+if VYPRAVA == "unor":
+    # spolecny znak ma pismena na okraji useknuta, tohle je cela verze ze slozky LOGO
+    IMG_ZNAK, RM_ZNAK = uloz("znak.png", (A / "unor" / "znak.png").read_bytes()), (600, 600)
 IMG_DIAMANT = b64("img-hero__diamond.txt")
 IMG_JACARE, RM_JACARE = bin_asset("img-practical__jacare.txt", "jacare.png")
 IMG_HAD, RM_HAD = bin_asset("img-snake.txt", "had.png")
 HLAS = uloz("hlas.m4a", (A / "zvuk" / "hlas.m4a").read_bytes())
+if VYPRAVA == "unor":
+    # v unoru hraje Shaneho pisen Na shupa wakame
+    HLAS = uloz("pisen.m4a", (A / "unor" / "pisen.m4a").read_bytes())
 HERO_FOTO, RM_HERO = bin_asset("foto/hero.txt", "hero.jpg")
 CITAT_FOTO, RM_CITAT = bin_asset("foto/citat.txt", "citat.jpg")
 ZAVER_FOTO, RM_ZAVER = bin_asset("foto/zaver.txt", "zaver.jpg")
 PAS_COP = b64("css-braid::before.txt")
 PAS_LAB = b64("css-braid--lab::before.txt")
 LINKA = b64("css-hero__rule.txt")
+
+
+def vzor_vypravy(soubor, vychozi):
+    """Vzor z brandbooku, ktery si vyprava bere misto spolecneho."""
+    cesta = A / VYPRAVA / soubor
+    if VYPRAVA and cesta.exists():
+        return base64.b64encode(cesta.read_bytes()).decode()
+    return vychozi
+
+
+COP = PAS_COP
+PAS_COP = vzor_vypravy("meandr.png", PAS_COP)
 IKONA = b64("img-favicon.txt")
 
 MAIL = "hello@curadafloresta.org"
 WA = "420734490078"
 
 # Adresa stranky. Pri prechodu na vlastni domenu se meni JEN tady.
-ADRESA = "https://journey.curadafloresta.org/"
+ADRESA = "https://journey.curadafloresta.org/" + (VYPRAVA + "/" if VYPRAVA else "")
 HRA = "https://cesta.curadafloresta.org/hra/"
 HRA_EN = "https://cesta.curadafloresta.org/en/hra/"
 
@@ -176,6 +222,12 @@ ZASTAVKY = [
     ("jordao", "pristav", "lod"),
     ("vesnice", "kupixawa", None),
 ]
+
+
+# v unoru ma i cesta domu vlastni zastavku, at termin do 19. 2. dava smysl
+if VYPRAVA == "unor":
+    ZASTAVKY[-1] = ("vesnice", "kupixawa", "lod")
+    ZASTAVKY.append(("zpatky", "vzlet", None))
 
 
 # Z Peru se jede rovnou z Puerto Maldonado autem, Sao Paulo se vynecha.
@@ -259,6 +311,8 @@ def karty_vesnice():
 
 
 PROGRAM = ["d5", "d8", "d9", "d10", "d11", "d67", "d12", "d13"]
+if VYPRAVA == "unor":
+    PROGRAM = U.PROGRAM
 
 
 def program():
@@ -270,6 +324,8 @@ def program():
 
 
 LIDE = ["tamani", "shane", "yube", "chico"]
+if VYPRAVA == "unor":
+    LIDE.insert(2, "bixku")
 
 
 def lide():
@@ -339,6 +395,9 @@ def seznam(prefix, pocet, cls=""):
 
 NAV = [("kam", "nav.kam"), ("cesta", "nav.cesta"), ("lide", "nav.lide"),
        ("provas", "nav.provas"), ("prihlaska", "nav.cena"), ("otazky", "nav.otazky")]
+if VYPRAVA == "unor":
+    NAV = [("kam", "nav.kam"), ("cesta", "nav.cesta"), ("lide", "nav.lide"),
+           ("cena", "nav.cena"), ("otazky", "nav.otazky")]
 
 
 def navigace():
@@ -350,7 +409,7 @@ def fakta_seznam():
     """Prakticke informace jako harmonika: na strance je vidiet jen devet
     otazek, odpovedi se rozkliknou. Delka stranky tim klesne o dve tretiny."""
     radky = []
-    for k in ["spani", "jidlo", "namaha", "vizum", "skupina"]:
+    for k in ["spani"] + ["hygiena"] * (VYPRAVA == "unor") + ["jidlo", "namaha", "vizum"] + ["ockovani"] * (VYPRAVA == "unor") + ["skupina"]:
         dd = CS["prakt.%s.dd" % k]
         if k == "kontakt":
             telo = '<a href="mailto:%s" data-i18n="prakt.kontakt.dd">%s</a>' % (MAIL, dd)
@@ -929,10 +988,213 @@ HTML = """<!doctype html>
 """
 
 
+def do_stranky(slovnik):
+    """Slovnik, jak pujde do stranky. Unorova nezobrazuje prosincovy program
+    po dnech ani sber e-mailu s losovanim, tak v ni nemaji lezet ani texty."""
+    if VYPRAVA != "unor":
+        return slovnik
+    return {k: v for k, v in slovnik.items()
+            if not k.startswith(("program.d", "zajem."))}
+
+
+def js_stranky():
+    """app.js; pro unor se v nem prepise to, co je psane natvrdo pro prosinec."""
+    js = (HERE / "app.js").read_text()
+    if VYPRAVA != "unor":
+        return js
+    zameny = [
+        ("Sign-up: Amazon, 20 December 2026 to 3 January 2027", EN["prih.predmet"], 1),
+        ("Přihláška: Amazonie 20. 12. 2026 – 3. 1. 2027", CS["prih.predmet"], 1),
+        ("Sign-up Amazon Dec 2026: ", EN["prih.predmet.kratky"], 1),
+        ("Přihláška Amazonie prosinec 2026: ", CS["prih.predmet.kratky"], 1),
+        # podle tohohle pozna functions/api/prihlaska.js, na ktery termin to je
+        ('odkud: PERU ? "peru" : ""', 'odkud: PERU ? "peru" : "", termin: "unor-2027"', 1),
+        # obe stranky bezi na stejne domene; kdo doplul v prosincove, ma v unorove plout znovu
+        ("cdf-vivencia-doplul", "cdf-unor-doplul", 3),
+        # plavba nikoho nezdrzuje: pusti se jen na pozadani (?znovu)
+        ('if (uzDoplul || chceRovnou) return schovejPristav(false);',
+         'if (!chceZnovu) return schovejPristav(false);\n    pristav.hidden = false;', 1),
+        # hudba jen na tlacitko, ne prvnim kliknutim kamkoli
+        ('if (pamet("cdf-vivencia-zvuk") === "0") { stav(false); return; }',
+         'stav(false); return;', 1),
+    ]
+    # Plavba za svitani: zlate nebe a mlha, svetlejsi voda, brehy v tyrkysu.
+    zameny += [
+        ('var CREAM = "#FFF2D9", GREEN = "#1F3C36", MID = "#3E6F66",', 'var CREAM = "#FFF2D9", GREEN = "#2C544D", MID = "#528E82",', 1),
+        ('var NEBE = "#DDE0D2",', 'var NEBE = "#FBE3B0",', 1),
+        ('VODA = "#8C7551",', 'VODA = "#B08A55",', 1),
+        ('VODA_SVETLA = "#C9AE7E",', 'VODA_SVETLA = "#EBCB8E",', 1),
+        ('VODA_TMAVA = "#503D25",', 'VODA_TMAVA = "#6E5230",', 1),
+        ('BREH = "#33543B",', 'BREH = "#2C544D",', 1),
+        ('LISTY = ["#2E5339", "#3D6B43", "#44715C", "#517D3F"],', 'LISTY = ["#2C544D", "#3E6F66", "#528E82", "#4B7F6A"],', 1),
+        ('ctx.fillStyle = "#2E5339";', 'ctx.fillStyle = "#2C544D";', 2),
+        ('ctx.fillStyle = "#44715C";', 'ctx.fillStyle = "#528E82";', 1),
+        ('ctx.fillStyle = "#3D6B43";', 'ctx.fillStyle = "#3E6F66";', 1),
+        ('g.addColorStop(0, "#9C8A67");', 'g.addColorStop(0, "#D9B777");', 1),
+        ('g.addColorStop(0.30, "#7A6444");', 'g.addColorStop(0.30, "#A8854F");', 1),
+        ('g.addColorStop(1, "#57432A");', 'g.addColorStop(1, "#7A5A32");', 1),
+        ('sv.addColorStop(0, "rgba(232,214,168,0.26)");', 'sv.addColorStop(0, "rgba(255,224,150,0.46)");', 1),
+        ('sv.addColorStop(0.5, "rgba(232,214,168,0.08)");', 'sv.addColorStop(0.5, "rgba(255,224,150,0.16)");', 1),
+        ('g.addColorStop(0, "rgba(221,224,210,0.85)");', 'g.addColorStop(0, "rgba(251,227,176,0.9)");', 1),
+        ('g.addColorStop(1, "rgba(221,224,210,0)");', 'g.addColorStop(1, "rgba(251,227,176,0)");', 1),
+    ]
+    for stare, nove, kolikrat in zameny:
+        assert js.count(stare) == kolikrat, (stare, js.count(stare))
+        js = js.replace(stare, nove)
+    return js + modul("sablona_unor", "sablona_unor.py").SKRIPT
+
+
+def html_sablona():
+    """Unor ma vlastni telo stranky v sablona_unor.py. Spolecne zustavaji
+    hlava, plavba, lista, sekce #cesta, paticka a skripty."""
+    if VYPRAVA != "unor":
+        return HTML
+    T = modul("sablona_unor", "sablona_unor.py")
+
+    def jednou(kde, stare, nove):
+        assert kde.count(stare) == 1, (stare, kde.count(stare))
+        return kde.replace(stare, nove)
+
+    od = HTML.index('<header class="hero band grain" id="hero">')
+    do = HTML.index('<footer class="paticka">')
+    c_od = HTML.index('<section class="papir band grain" id="cesta"')
+    c_do = HTML.index("</section>", c_od) + len("</section>")
+    # zastavky cesty se daji prochazet i tlacitky Zpet a Dalsi
+    cesta = jednou(HTML[c_od:c_do], """        {karty_cesta}
+        </div>
+""", """        {karty_cesta}
+        </div>
+        <div class="kroky-trasy">
+          <button type="button" id="trasa-zpet" data-i18n="trasa.zpet">{krok_zpet}</button>
+          <button type="button" id="trasa-dal" data-i18n="trasa.dal">{krok_dal}</button>
+        </div>
+""")
+    # klikaci vesnice v unoru neni, jeji obsah je v galerii a v otazkach
+    v_od = cesta.index('    <p class="lead">\n      <span class="jen-siroke"')
+    cesta = cesta[:v_od] + "  </div>\n</section>"
+    html = HTML[:od] + jednou(T.TELO, "@@CESTA@@", cesta) + HTML[do:]
+    html = jednou(html, "</head>",
+        '<link rel="preconnect" href="https://fonts.googleapis.com" />\n'
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n'
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap" />\n'
+        "</head>")
+    # plavba ceka schovana, pusti ji az odkaz ?znovu
+    html = jednou(html, '<div class="pristav" id="pristav">',
+                  '<div class="pristav" id="pristav" hidden>')
+    # hra se z uvodu prestehovala do paticky
+    html = jednou(html, '<a href="?znovu" data-i18n="foot.znovu">{foot_znovu}</a>',
+                  '<a href="?znovu" data-i18n="foot.znovu">{foot_znovu}</a>\n'
+                  '    <a href="{hra_odkaz}" data-hra-cs="{hra_odkaz}" data-hra-en="{hra_odkaz_en}"\n'
+                  '       target="_blank" rel="noopener" data-i18n="hero.cta3">{cta3}</a>')
+    return html
+
+
+def unor_klice():
+    """Hodnoty, ktere potrebuje jen unorova sablona."""
+    if VYPRAVA != "unor":
+        return {}
+
+    def soubor(jmeno):
+        return uloz(jmeno, (A / "unor" / jmeno).read_bytes())
+
+    return dict(
+        brozura=modul("sablona_unor", "sablona_unor.py").BROZURA,
+        had_pas=soubor("had-pas.png"),
+        prilet=soubor("prilet.mp4"), prilet_foto=soubor("prilet.jpg"),
+        prilet_alt=CS["prilet.alt"],
+        uvod_siroky=soubor("uvod-siroky.mp4"), uvod_vysoky=soubor("uvod-vysoky.mp4"),
+        uvod_foto_siroky=soubor("uvod-siroky.jpg"), uvod_foto_vysoky=soubor("uvod-vysoky.jpg"),
+        pauza=CS["hero.pauza"],
+        cta_hovor=CS["cta.hovor"], cta_brozura=CS["cta.brozura"],
+        f_mist=txt("fakt.mist", "dt"), f_mist_v=txt("fakt.mist.v", "dd"),
+        f_do=txt("fakt.do", "dt"), f_do_v=txt("fakt.do.v", "dd"),
+        kam2_nadpis=txt("cesta.kam", "h2", "nadpis-sekce"),
+        mapa=(HERE / "mapa_brazilie.svg").read_text(encoding="utf-8"),
+        mapa_popis=txt("mapa.misto", "strong"), mapa_stat=txt("mapa.stat"),
+        mapa_zeme=txt("mapa.zeme", "span", "mapa__zeme"),
+        krok_zpet=CS["trasa.zpet"], krok_dal=CS["trasa.dal"],
+        ceka_nadpis=txt("ceka.nadpis", "h2", "nadpis-sekce"),
+        denik_nadpis=txt("denik.nadpis", "h2", "nadpis-sekce"), denik_uvod=txt("denik.uvod", "p", "lead"),
+        denik_foto=foto("d-zapisnik", "denik.alt", "denik__zapisnik"),
+        denik_zapisy="".join("<div>%s%s</div>" % (txt("denik.%d.t" % n, "dt"), txt("denik.%d.p" % n, "dd"))
+                             for n in (1, 2)),
+        denik_pozn=txt("denik.pozn", "p", "denik__pozn"),
+        denik_fotky="".join("<figure>%s%s</figure>" % (
+            foto("d-" + k, "denik." + k), txt("denik." + k, "figcaption")) for k in ("pleteni", "kukurice")),
+        ceka_uvod=txt("ceka.uvod", "p", "lead"),
+        zazitky="\n    ".join(
+            '<li class="zazitek">%s%s%s</li>' % (
+                foto("g-" + obr, "ceka.%s.h" % k, "zazitek__foto"),
+                txt("ceka.%s.h" % k, "h3"), txt("ceka.%s.p" % k, "p"))
+            for k, obr in (("tance", "tance"), ("samauma", "samauma"), ("lazen", "lazen"),
+                           ("reka", "reka"), ("jidlo", "jidlo"), ("koralky", "koralky"),
+                           ("ohen", "vecer"), ("rano", "rano"), ("letadlo", "letadlo"), ("let", "let"))),
+        ceka_zpet=CS["ceka.zpet"], ceka_dal=CS["ceka.dal"],
+        cena_platby=CS["cena.platby"],
+        rodina_nadpis=txt("rodina.nadpis", "h3", "rodina"),
+        vyzva_lide=txt("vyzva.lide", "p"),
+        stoji_otazka=txt("stoji.otazka", "summary"),
+        stoji_uvod=txt("stoji.uvod", "p"),
+        stoji_studna_foto=foto("studna", "stoji.studna.alt", "stavba__foto"),
+        stoji_studna_h=txt("stoji.studna.h", "h4"), stoji_studna_p=txt("stoji.studna.p", "p"),
+        stoji_dum_foto=foto("hamaka", "stoji.dum.alt", "stavba__foto"),
+        stoji_dum_h=txt("stoji.dum.h", "h4"), stoji_dum_p=txt("stoji.dum.p", "p"),
+        cena_celkem=txt("cena.celkem", "p", "celkem"),
+        foto_karolina=foto("karolina", "pruvodci.karolina.jmeno", "volame__foto volame__foto--k"),
+        foto_tereza=foto("tereza", "pruvodci.tereza.jmeno", "volame__foto"),
+        volame=txt("prih.volame", "p"), prih_vic=CS["prih.vic"],
+        prih_klid=txt("prih.klid", "p", "klid"),
+        brozura_vyzva=txt("brozura.vyzva", "p"), brozura_nadpis=CS["brozura.nadpis"],
+        brozura_text=txt("brozura.text", "p"), brozura_odeslat=CS["brozura.odeslat"],
+        brozura_souhlas=txt("brozura.souhlas", "p", "klid", html=True),
+        provas_poctive=txt("provas.poctive", "p", "list__pozn"),
+        bezpeci_nadpis=txt("bezpeci.nadpis", "h3", "podnadpis"),
+        pl1t=txt("platby.1.t", "dt"), pl1d=txt("platby.1.d", "dd"),
+        pl2t=txt("platby.2.t", "dt"), pl2d=txt("platby.2.d", "dd"),
+        pl3t=txt("platby.3.t", "dt"), pl3d=txt("platby.3.d", "dd"),
+        pl4t=txt("platby.4.t", "dt"), pl4d=txt("platby.4.d", "dd"),
+        neni_nadpis=txt("cena.nezahrnuje.nadpis", "h3"),
+        neni_li=seznam("neni", 4),
+        kroky_nadpis=txt("kroky.nadpis", "h2", "nadpis-sekce"),
+        form_nadpis=txt("form.nadpis", "h3"),
+    )
+
+
+def css_stranky():
+    css = (HERE / "styles.css").read_text()
+    doplnek = HERE / ("styles_%s.css" % VYPRAVA)
+    if VYPRAVA and doplnek.exists():
+        css += "\n" + doplnek.read_text()
+    if VYPRAVA:
+        # kresby a vzory z brandbooku, ktere si styl vypravy bere jako promenne
+        kresby = {"meandr": "meandr.png", "bludiste": "bludiste.png",
+                  "jacare": "jacare-krem.png", "had": "had-krem.png",
+                  "koso-krem": "kosoctverce-pas.png", "ruka": "ruka.png"}
+        radky = ["  --%s: url(data:image/png;base64,%s);" % (
+                     k, base64.b64encode((A / VYPRAVA / v).read_bytes()).decode())
+                 for k, v in kresby.items() if (A / VYPRAVA / v).exists()]
+        if VYPRAVA == "unor":
+            radky.append("  --textura: url(data:image/webp;base64,%s);" % base64.b64encode(
+                (A / "unor" / "papir.webp").read_bytes()).decode())
+        radky.append("  --cop: url(data:image/png;base64,%s);" % COP)
+        css += "\n:root {\n" + "\n".join(radky) + "\n}\n"
+    return css
+
+
+def mereni_stranky():
+    """mereni.js; v unoru jsou tlacitka i jinde nez v hlavicce, tak se rozlisi."""
+    m = (HERE / "mereni.js").read_text()
+    if VYPRAVA != "unor":
+        return m
+    stare = "'lišta' : 'hlavička'"
+    assert m.count(stare) == 1, stare
+    return m.replace(stare, "'lišta' : (a.getAttribute('data-misto') || 'hlavička')")
+
+
 def sestav():
-    return HTML.format(
+    return html_sablona().format(
         jmeno=CS["meta.jmeno"], title=CS["meta.title"], desc=CS["meta.desc"],
-        font_ext=FONT_EXT, font_lat=FONT_LAT, css=(HERE / "styles.css").read_text(),
+        font_ext=FONT_EXT, font_lat=FONT_LAT, css=css_stranky(),
         linka=LINKA, pas_cop=PAS_COP, pas_lab=PAS_LAB,
         znak=IMG_ZNAK, diamant=IMG_DIAMANT,
         hero_foto=HERO_FOTO, rm_hero=atr_rozmer(RM_HERO),
@@ -940,10 +1202,11 @@ def sestav():
         had=IMG_HAD, rm_had=atr_rozmer(RM_HAD), hlas=HLAS,
         mail=MAIL, wa=WA, adresa=ADRESA,
         alt="Vesnice Chico Curumim shora, doškové chýše u řeky Jordão",
-        texty=json.dumps({"cs": CS, "en": EN, "pe": PE}, ensure_ascii=False),
+        texty=json.dumps({"cs": do_stranky(CS), "en": do_stranky(EN), "pe": PE},
+                         ensure_ascii=False),
         geo=(HERE / "geo.json").read_text(),
-        js=(HERE / "app.js").read_text(),
-        mereni=(HERE / "mereni.js").read_text(),
+        js=js_stranky(),
+        mereni=mereni_stranky(),
 
         # ---- sber e-mailu ------------------------------------------------
         zajem_nadpis=txt("zajem.nadpis", "h2", "zajem__nadpis"),
@@ -1070,10 +1333,11 @@ def sestav():
         hero_site=CS["hero.site"],
         foot_wa=CS["foot.wa"],
         foot_znovu=CS["foot.znovu"],
+        **unor_klice(),
     )
 
 
 if __name__ == "__main__":
-    out = HERE / "vivencia.html"
+    out = (HERE.parent / VYPRAVA / "index.html") if VYPRAVA else HERE / "vivencia.html"
     out.write_text(sestav(), encoding="utf-8")
     print("napsáno", out, len(out.read_text(encoding="utf-8")), "znaků")
