@@ -13,7 +13,11 @@ Ceny v anglictine jsou v dolarech, protoze tak je ma anglicka brozura.
 PROGRAM = ["u1", "u2", "u3", "u4", "u5", "u6"]
 
 CS = {
-    "ceka.reka.p": "Do vesnice vede jen jediná cesta, a to po řece. Přidáme se i k tradičnímu rybolovu.",
+    "ceka.let.p": "Prales, který je domovem a učitelem místních lidí již po staletí.",
+    "ceka.ohen.p": "Tradiční i novodobé modlitby a písně kmene. Zapojit se může každý.",
+    "mapa.stat": "Jordão, stát Acre, u hranic s Peru",
+    "ceka.jidlo.p": "Společně ochutnáme tradiční pokrmy, například místní maniok, zelené banány, arašídy nebo ryby.",
+    "ceka.reka.p": "Do vesnice se dá dostat jen po řece. Přidáme se i k tradičnímu rybolovu.",
     "had.2": "Ssss. Do vesnice vede jen jediná cesta, a to po řece.",
     "ceka.samauma.h": "Samaúma",
     "ceka.samauma.p": "Navštívíme Samaúmu, jeden z nejvyšších stromů u vesnice. Podle Huni Kuin je domovem mnoha duchů, a proto si jí velmi váží.",
@@ -29,7 +33,6 @@ CS = {
     "lide.bixku.p": "Soustředí se hlavně na práci s kambem, kterou se naučil od svého otce Banu. Vyrábí z kostí tradiční tepi.",
     "lide.yube.role": "čtvrtý nejstarší syn Tamani",
     "lide.yube.p": "Pracuje s léčivými rostlinami, vede rituály, dělá tradiční umění a zpívá.",
-    "had.autor": "Autor: Yaka Huni Kuin",
     "stoji.otazka": "Co vaše cesta podpoří?",
     "stoji.dum.h": "Nový domeček",
     "stoji.dum.p": "V dřevěném domečku s doškovou střechou budeme bydlet i my, každý ve své hamace. Vesnice má nově také dvě jednoduché dřevěné toalety.",
@@ -87,10 +90,8 @@ CS = {
     "prakt.skupina.dt": "Kolik nás pojede?",
     "prakt.skupina.dd": "Nejvýš osm lidí. Skupinu držíme malou záměrně, z respektu ke komunitě.",
     "ceka.let.h": "Let nad pralesem",
-    "ceka.let.p": "Pod křídlem je jen prales a řeka.",
     "ceka.koralky.h": "Šperky z korálků",
     "ceka.jidlo.h": "Společné jídlo",
-    "ceka.jidlo.p": "Maniok, zelené banány a ryby.",
     "ceka.ohen.h": "Večery ve vesnici",
     "ceka.zpet": "Předchozí fotky",
     "ceka.dal": "Další fotky",
@@ -110,11 +111,9 @@ CS = {
                          "z džungle začlenit do každodenního života.",
     "vyzva.lide": "Před cestou si s každým zavoláme, ať se trochu poznáme.",
     "brozura.vyzva": "Všechno si můžete nejdřív přečíst v brožuře.",
-    "ceka.ohen.p": "Zpívá se a hraje. Ceremonií se účastnit nemusíte.",
     "cesta.kam": "Kam jedeme",
     "mapa.zeme": "Brazílie",
     "mapa.misto": "Chico Curumim",
-    "mapa.stat": "stát Acre, u hranic s Peru",
     "trasa.zpet": "Zpět",
     "trasa.dal": "Další zastávka",
     "cta.hovor": "Domluvit si hovor",
@@ -278,59 +277,89 @@ CS = {
 }
 
 EN = {
-    "ceka.reka.p": "There is only one way to the village, and that is by river. We will also join the traditional fishing.",
+    "ceka.reka.p": "The river is the only way to the village. We'll also join in traditional fishing.",
+    "ceka.samauma.p": "We'll visit the Samaúma, one of the tallest trees near the village. The Huni Kuin believe it is home to many spirits and hold it in deep reverence.",
+    "ceka.jidlo.p": "Together we'll taste traditional dishes such as local cassava, green bananas, peanuts and fish.",
+    "ceka.ohen.p": "Traditional and contemporary prayers and songs of the tribe. Everyone is welcome to join in.",
+    "ceka.rano.p": "Mist rises from the treetops in the first sunlight.",
+    "ceka.letadlo.h": "The little plane",
+    "ceka.tance.p": "We'll learn traditional dances and the sacred Huni Meka songs.",
+    "ceka.koralky.p": "Huni Kuin patterns are called kené. People wear them painted on their skin and woven into beaded bracelets.",
+    "denik.uvod": "The village still keeps its traditions and its unhurried way of life. What does a day there look like through Uncle Iasi's eyes? Take a look at his diary.",
+    "denik.pleteni": "Meanwhile, the women do handicrafts, such as weaving baskets.",
+    "denik.pozn": "Translated from Portuguese as faithfully as possible.",
+    "usek.denik": "The diary",
+    "lide.shane.p": "A musician. He has studied the sacred Huni Meka songs since he was a child.",
+    "prokoho.pro.4": "Have no experience but are willing to try. That's enough.",
+    "prokoho.neni": "It's probably not for you if you",
+    "prokoho.neni.1": "Need hotel comforts.",
+    "prokoho.neni.2": "Want a fixed schedule every day.",
+    "provas.poctive": "To be honest, the first few days can be a bit of a challenge.",
+    "had.3": "Ssss. There's hardly any signal here. I don't miss it.",
+    "had.4": "Ssss. There'll be eight of you at most.",
+    "stoji.uvod": "Part of the price of every journey stays in the village. It has already helped build a well, a house and two toilets.",
+    "stoji.studna.h": "The well",
+    "stoji.studna.p": "People here used to drink river water. Today the village has a well with drinking water. It's a fifteen-minute walk away, and we hope to bring the water closer soon.",
+    "stoji.dum.p": "We'll stay in this wooden house with a thatched roof, each in our own hammock. The village now also has two simple wooden toilets.",
+    "prih.tel": "Phone number, so we can call you (optional)",
+    "prakt.skupina.dt": "How big is the group?",
+    "bezpeci.p2": "Taking part is voluntary. The journey is deeply valuable even for those who choose not to.",
+    "pruvodci.karolina.p": "She lived in Brazil for four years, has been guiding trips around the world for seven, and speaks fluent Portuguese. She has been visiting Chico Curumim for four years. She'll help you feel safe in the village.",
+    "pruvodci.tereza.p": "She takes a holistic approach to health and to balancing the modern world with traditional cultures. She'll help you bring the jungle back into everyday life.",
+    "vyzva.lide": "We call everyone before the journey, so we can get to know each other a little.",
+    "cena.celkem": "Including the flight, expect around $4,300 to 4,500 in total.",
+    "form.nadpis": "Leave your details and we'll call you",
+    "prih.klid": "Sending this doesn't commit you to anything. You only pay after the call.",
+    "brozura.nadpis": "We'll send you the brochure",
+    "brozura.hotovo": "The brochure is on its way to {X}. If you can't see it, check your Promotions or spam folder.",
+    "brozura.pdf": "We couldn't send the e-mail, but here is your brochure: {X}",
+    "platby.3.d": "typical return fare to São Paulo; you book it yourself",
+    "neni.3": "individual Huni Meka study and healing sessions with the village healers",
+    "neni.4": "fuel for any trips to other villages, shared between us",
+    "kroky.3.p": "We'll help you find a suitable flight to São Paulo, so you don't need to worry about it.",
+    "kroky.4.p": "We send the bank details after the call. Once the deposit is paid, you'll get a detailed packing list and we'll help you with your flight.",
+    "intro.p1": "Ten days await us in the village of Chico Curumim. We take part in the daily life of the Huni Kuin and <strong>live by nature's rhythm</strong>.",
+    "cesta.riobranco.p": "Flight to Rio Branco, capital of the Brazilian state of Acre, on the border with Peru. We spend the night in a hotel, in twin rooms.",
+    "cesta.jordao.p": "A small plane takes us to the little town of Jordão, hidden deep in the Amazon. A well-earned rest and one night here. <strong>Last chance to stock up on gear or food</strong>, such as rubber boots or a hat. The next morning we continue by boat.",
+    "cesta.vesnice.p": "Ten days in the village: immersion in rituals and ceremonies, and in everyday life and its natural rhythm. We'll get a glimpse of traditional fishing, gathering medicinal herbs, and dances.",
+    "faq.6.a": "It covers domestic flights within Brazil, boat transport, hotels along the way, ceremonies and food in the village, and organisational costs. Part of it goes to the Huni Kuin community for projects that support the village's self-sufficiency and the preservation of its traditions.",
+    "faq.7.a": "We set off on 3 Feb and reach the village on 7 Feb. You fly to São Paulo and on to Rio Branco the next day. Then by car to Tarauacá, by small plane to Jordão, where we spend a night, and finally by boat up the Jordão river to the village.",
+    "meta.desc": "Ten days with the Huni Kuin on the Jordão river in Acre, Brazil. Everyday life in Chico Curumim village, the river, herbs and songs. Eight people at most.",
+    "ceka.let.p": "A forest that has been home and teacher to the local people for centuries.",
+    "mapa.stat": "Jordão, state of Acre, near the border with Peru",
     "had.2": "Ssss. There is only one way to the village, and that is by river.",
     "ceka.samauma.h": "Samaúma",
-    "ceka.samauma.p": "We will visit the Samaúma, one of the tallest trees near the village. For the Huni Kuin it is home to many spirits and deeply revered.",
     "denik.1.t": "16/4/2025, Wednesday",
     "denik.1.p": "From 7 to 11 in the morning we 3 people, we planted 80 açaí seedlings on the new plot, in the low land, together with the banana trees.",
     "denik.2.t": "17/04/2025",
     "denik.2.p": "From 7 to 1 in the afternoon. I went fishing on the Bom Jardim stream. I went up by boat, I caught fish.",
-    "denik.pozn": "Translated from Portuguese, as faithfully as we could.",
     "lide.shane.role": "Tamani's eldest son",
-    "lide.shane.p": "A musician. He has studied the sacred Huni Meka songs from an early age.",
     "lide.bixku.jmeno": "Bixku Yura",
     "lide.bixku.role": "Tamani's third eldest son",
     "lide.bixku.p": "He focuses mainly on working with kambo, which he learned from his father Banu. He carves traditional tepi from bone.",
     "lide.yube.role": "Tamani's fourth eldest son",
     "lide.yube.p": "He works with medicinal plants, leads rituals, makes traditional art and sings.",
-    "had.autor": "Artist: Yaka Huni Kuin",
     "stoji.otazka": "What does your journey support?",
     "stoji.dum.h": "The new house",
-    "stoji.dum.p": "We will stay in this wooden house with a thatched roof too, each of us in our own hammock. The village now also has two simple wooden toilets.",
     "stoji.studna.alt": "A blue water tank on a wooden stand among banana plants, with a solar panel beside it",
     "denik.kukurice": "Or they cook traditional dishes together for their families. Here they are shelling corn for Mabush, a traditional drink.",
-    "denik.uvod": "The village still keeps its traditions and its quiet way of life. What does a day like that look like through Uncle Iasi's eyes? Take a look at his diary.",
-    "denik.pleteni": "Meanwhile the women do handcrafts, such as weaving baskets.",
     "denik.nadpis": "From Uncle Iasi's diary",
     "denik.alt": "A page from Uncle Iasi's diary with a drawing of the kupixawa, açaí palms and handwritten entries",
     "prokoho.pro": "Come along if you",
     "prokoho.pro.1": "Look forward to a simple life: sleeping in a hammock, bathing in the river, hardly any signal or electricity.",
     "prokoho.pro.2": "Can handle heat, humidity and walking on rough ground.",
     "prokoho.pro.3": "Want to get to know the Huni Kuin culture and approach it with respect.",
-    "prokoho.pro.4": "Have no experience, just the will to try. That's enough.",
-    "prokoho.neni": "Better not come if you",
-    "prokoho.neni.1": "Need hotel comfort.",
-    "prokoho.neni.2": "Want an exact programme every day.",
-    "provas.poctive": "To be honest: the first days are usually a bit of a challenge.",
     "ceka.rano.h": "Morning over the forest",
-    "ceka.rano.p": "Mist lifts from the treetops with the first sun.",
     "prilet.alt": "Drone view of the kupixawa and houses in the forest",
-    "ceka.letadlo.h": "The small plane",
     "ceka.letadlo.p": "A plane this small takes us from Tarauacá to Jordão.",
     "prakt.hygiena.dt": "Where will we wash?",
     "had.1": "Ssss. Huni Kuin means the true people.",
-    "had.3": "Ssss. There's hardly any signal. I don't miss it.",
-    "had.4": "Ssss. Eight of you at most.",
     "nav.cesta": "How we get there",
-    "usek.denik": "The notebook",
     "hero.sub": "A seventeen-day journey to the Brazilian Amazon. For ten of those days we live in the village of Chico Curumim with a family of the indigenous Huni Kuin people.",
     "nav.kam": "The experience",
     "usek.uvod": "The experience",
     "ceka.nadpis": "What we'll experience",
     "ceka.uvod": "The Huni Kuin are an indigenous people from the borderlands of Brazil and Peru. Their name means the true people, and they have kept their language and culture to this day. The village of Chico Curumim lies deep in the forest on the Jordão river.",
-    "ceka.tance.p": "We get to know traditional dances and the sacred Huni Meka songs.",
-    "ceka.koralky.p": "Huni Kuin patterns are called kené. People wear them on their skin and on bracelets.",
     "cesta.vesnice.spoj": "boat",
     "cesta.zpatky.jmeno": "Home",
     "cesta.zpatky.pod": "17 to 19 Feb",
@@ -343,19 +372,15 @@ EN = {
     "usek.stoji": "What the journey supports",
     "hloubka.meka.cena": "+ $1,250",
     "kroky.4.h": "You pay the $900 deposit",
-    "prih.tel": "Phone, so we can call you (optional)",
     "prakt.spani.dt": "Where will we sleep?",
     "prakt.jidlo.dt": "What will we eat?",
     "prakt.namaha.dt": "How physically demanding is it?",
     "prakt.vizum.dt": "Do I need a visa and insurance?",
     "prakt.ockovani.dt": "Do I need vaccinations?",
-    "prakt.skupina.dt": "How many of us will go?",
     "prakt.skupina.dd": "Eight people at most. We keep the group small on purpose, out of respect for the community.",
     "ceka.let.h": "Flight over the forest",
-    "ceka.let.p": "Nothing but forest and river under the wing.",
     "ceka.koralky.h": "Beadwork",
     "ceka.jidlo.h": "Meals together",
-    "ceka.jidlo.p": "Manioc, green bananas and fish.",
     "ceka.ohen.h": "Evenings in the village",
     "ceka.zpet": "Previous photos",
     "ceka.dal": "Next photos",
@@ -363,23 +388,12 @@ EN = {
     "hloubka.hapaya.pozn": "Price of the journey with the initiation: $3,500.",
     "provas.nadpis": "Who the journey is for",
     "usek.provas": "Who the journey is for",
-    "bezpeci.p2": "Taking part is voluntary. The journey has profound value even for "
-                  "those who would rather not.",
     "bezpeci.p3": "We call every participant before the trip. We go over your questions, "
                   "your health and any medication you take, so the journey is safe for you and for the group.",
-    "pruvodci.karolina.p": "She lived in Brazil for four years, has guided around the world "
-                           "for seven and speaks fluent Portuguese. She has been coming to "
-                           "Chico Curumim for four years. She will help you feel safe in the village.",
-    "pruvodci.tereza.p": "She works with a holistic approach to health and the balance between "
-                         "the modern world and traditional cultures. She will help you bring "
-                         "the jungle back into everyday life.",
-    "vyzva.lide": "We call everyone before the journey, so we get to know each other a little.",
     "brozura.vyzva": "You can read everything in the brochure first.",
-    "ceka.ohen.p": "There is singing and music. You don't have to take part in the ceremonies.",
     "cesta.kam": "Where we go",
     "mapa.zeme": "Brazil",
     "mapa.misto": "Chico Curumim",
-    "mapa.stat": "state of Acre, near the border with Peru",
     "trasa.zpet": "Back",
     "trasa.dal": "Next stop",
     "cta.hovor": "Arrange a call",
@@ -398,33 +412,21 @@ EN = {
     "ceka.tance.h": "Songs and dances",
     "lide.spolecny": "Who you travel with",
     "rodina.nadpis": "The family who will welcome you in the village",
-    "stoji.uvod": "Part of the price of every journey stays in the village. It has helped "
-                  "to build a well, a house and two toilets.",
-    "cena.celkem": "With the flight, count on $4,300 to 4,500 in total.",
-    "form.nadpis": "Leave us your contact and we will call",
     "prih.volame": "Karolína or Tereza will get back to you.",
     "prih.vic": "Add a message (optional)",
     "prih.odeslat": "Arrange a call",
-    "prih.klid": "Sending this commits you to nothing. You only pay after the call.",
-    "brozura.nadpis": "We will send you the brochure",
     "brozura.text": "Programme, price and practical information in one PDF.",
     "brozura.odeslat": "Send to my e-mail",
     "brozura.souhlas": "We will only write to you about the project and the journeys. By sending "
                        "you agree to the "
                        "<a href=\"https://www.curadafloresta.org/zasady-ochrany-osobnich-udaju/\" "
                        "target=\"_blank\" rel=\"noopener\">processing of your personal data</a>.",
-    "brozura.hotovo": "The brochure is on its way to {X}. If you can't see it, check "
-                      "Promotions or spam.",
-    "brozura.pdf": "We could not send the e-mail, but here is your brochure: {X}",
     "brozura.otevrit": "open the PDF",
     "brozura.chyba.mail": "Please check your e-mail address.",
     "brozura.chyba": "Something went wrong. Please try again or write to "
                      "hello@curadafloresta.org.",
     "meta.jmeno": "February in the Amazon",
     "meta.title": "February in the Amazon · Chico Curumim village, 3 to 19 Feb 2027",
-    "meta.desc": "Ten days with the Huni Kuin on the Jordão river in Acre, Brazil. "
-                 "Everyday life in the village of Chico Curumim, the river, herbs "
-                 "and songs. Eight people at most.",
     "fakt.kdy.v": "3 to 19 Feb 2027",
     "fakt.cena.v": "$3,350 without the flight",
     "pristav.nadpis": "Come with us into the depths of the jungle",
@@ -438,17 +440,12 @@ EN = {
     "fakt.mist.v": "8 people at most",
     "nav.cena": "Price",
     "cenaprih.nadpis": "Price",
-    "stoji.studna.h": "A well",
-    "stoji.studna.p": "People here used to drink from the river. Today the village "
-                      "has a well with drinking water. It is a fifteen-minute walk "
-                      "away and we hope to bring the water closer soon.",
     "stoji.dum.alt": "Two-storey wooden house with a thatched roof",
     "platby.1.t": "Deposit $900",
     "platby.1.d": "within 7 days of booking",
     "platby.2.t": "Balance $2,450",
     "platby.2.d": "by 6 January 2027",
     "platby.3.t": "Flight $950 to 1,150",
-    "platby.3.d": "usual return price to São Paulo, you book it yourself",
     "platby.4.t": "Cancellation until 4 January 2027",
     "platby.4.d": "We refund everything except costs already incurred. After that "
                   "payments are non-refundable, but you can transfer your place "
@@ -456,16 +453,9 @@ EN = {
     "cena.nezahrnuje.nadpis": "Not included",
     "neni.1": "your flight to São Paulo and back",
     "neni.2": "travel insurance",
-    "neni.3": "individual Huni Meka study and healing with the village healers",
-    "neni.4": "petrol for any visits to other villages, we share the cost",
     "prih.hotovo.h": "Sent, thank you!",
     "kroky.2.p": "We get to know each other, answer your questions and go through "
                  "practical and health matters.",
-    "kroky.4.p": "We send the bank details after the call. Once the deposit is paid "
-                 "you get a detailed packing list, and we help you with your flight.",
-    "intro.p1": "Ten days await us in the village of Chico Curumim. We take part in "
-                "the daily life of the Huni Kuin and <strong>flow according to "
-                "nature's rhythm</strong>.",
     "cesta.praha.pod": "3 Feb · departure",
     "cesta.praha.h": "3 Feb · Your country · departure",
     "cesta.praha.p": "You book your own flight to São Paulo and back. We'll help "
@@ -475,24 +465,12 @@ EN = {
                         "within Brazil are included in the price.",
     "cesta.riobranco.pod": "4 Feb",
     "cesta.riobranco.h": "4 Feb · Rio Branco",
-    "cesta.riobranco.p": "Flight to the capital of the Brazilian state of Acre, on "
-                         "the border with Peru. We spend the night in a hotel, "
-                         "rooms for two.",
     "cesta.taruaca.pod": "5 Feb",
     "cesta.taruaca.h": "5 Feb · Tarauacá",
     "cesta.jordao.pod": "6 Feb",
     "cesta.jordao.h": "6 Feb · Jordão",
-    "cesta.jordao.p": "Transfer by small plane to the little town of Jordão, hidden "
-                      "deep in the Amazon. A well-earned rest and one night here. "
-                      "<strong>Last chance to stock up on gear or food</strong>, "
-                      "such as rubber boots or a hat. In the morning we continue "
-                      "by boat.",
     "cesta.vesnice.pod": "7 to 16 Feb",
     "cesta.vesnice.h": "7 to 16 Feb · Chico Curumim",
-    "cesta.vesnice.p": "Ten days in the village. Immersion in rituals and "
-                       "ceremonies, getting to know everyday life and its natural "
-                       "rhythm. We will get a glimpse into traditional fishing, "
-                       "the gathering of medicinal herbs, and dances.",
     "cesta.zpatky.p": "<strong>17 Feb</strong> by boat to Jordão in the morning, "
                       "where we spend one night and slowly begin adapting to the "
                       "“outside world”. <strong>18 Feb</strong> to Tarauacá and on "
@@ -532,17 +510,6 @@ EN = {
     "kroky.1.p": "Fill in the form or write to hello@curadafloresta.org. "
                  "<strong>Sign-ups close on Sunday 3 January 2027.</strong>",
     "kroky.3.h": "Your flight to São Paulo",
-    "kroky.3.p": "We will help you find a suitable flight to São Paulo, so it is "
-                 "nothing you need to worry about.",
-    "faq.6.a": "To the domestic flights within Brazil, boat transport, hotels along "
-               "the way, ceremonies and food in the village and organisational "
-               "costs. A part goes as a contribution to the Huni Kuin community "
-               "for community projects supporting the village's self-sufficiency "
-               "and the preservation of traditions.",
-    "faq.7.a": "We set off on 3 Feb and reach the village on 7 Feb. You fly to São "
-               "Paulo and the next day to Rio Branco. Then by car to Tarauacá, by "
-               "small plane to Jordão, where we spend a night, and finally by boat "
-               "up the Jordão river to the village.",
     "pas1.alt": "A canoe on the Jordão river under the trees",
     "pas1.pop": "The Jordão river, the only way to the village",
     "pas2.alt": "Kupixawa, the large round house in the village of Chico Curumim",

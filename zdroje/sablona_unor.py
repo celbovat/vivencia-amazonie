@@ -243,8 +243,8 @@ TELO = """<header class="hero band" id="hero">
         {stoji_otazka}
         {stoji_uvod}
         <div class="stoji">
-          <div class="stavba">{stoji_studna_foto}{stoji_studna_h}{stoji_studna_p}</div>
-          <div class="stavba">{stoji_dum_foto}{stoji_dum_h}{stoji_dum_p}</div>
+          <div class="stavba">{stoji_studna_foto}{stoji_studna_h}</div>
+          <div class="stavba">{stoji_dum_foto}{stoji_dum_h}</div>
         </div>
       </details>
     </div>
@@ -647,9 +647,6 @@ SKRIPT = """
     function mluv(x, y, tl) {
       veta = veta % 4 + 1;
       rec.textContent = t("had." + veta);
-      var autor = document.createElement("small");
-      autor.textContent = t("had.autor");
-      rec.appendChild(autor);
       rec.hidden = false;
       var W = document.documentElement.clientWidth, w = rec.offsetWidth, h = rec.offsetHeight;
       rec.style.left = Math.max(12, Math.min(W - w - 12, x - w / 2)) + "px";
