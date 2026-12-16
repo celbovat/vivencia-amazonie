@@ -13,6 +13,8 @@ Ceny v anglictine jsou v dolarech, protoze tak je ma anglicka brozura.
 PROGRAM = ["u1", "u2", "u3", "u4", "u5", "u6"]
 
 CS = {
+    "ceka.reka.p": "Do vesnice vede jen jediná cesta, a to po řece. Přidáme se i k tradičnímu rybolovu.",
+    "had.2": "Ssss. Do vesnice vede jen jediná cesta, a to po řece.",
     "ceka.samauma.h": "Samaúma",
     "ceka.samauma.p": "Navštívíme Samaúmu, jeden z nejvyšších stromů u vesnice. Podle Huni Kuin je domovem mnoha duchů, a proto si jí velmi váží.",
     "denik.1.t": "16/4/2025, středa",
@@ -53,7 +55,6 @@ CS = {
     "ceka.letadlo.p": "Takhle malým letadlem poletíme z Tarauacá do Jordãa.",
     "prakt.hygiena.dt": "Kde se budeme mýt?",
     "had.1": "Ssss. Huni Kuin znamená opravdoví lidé.",
-    "had.2": "Ssss. Do vesnice se jezdí jen po řece.",
     "had.3": "Ssss. Signál tu skoro není. Mně nechybí.",
     "had.4": "Ssss. Pojede vás nejvýš osm.",
     "nav.cesta": "Jak se tam dostaneme",
@@ -124,8 +125,6 @@ CS = {
     "fakt.do": "Přihlášky",
     "fakt.do.v": "do 3. 1. 2027",
     "ceka.reka.h": "Řeka a rybolov",
-    "ceka.reka.p": "Do vesnice se dá dostat jen po řece. Přidáme se "
-                   "i k tradičnímu rybolovu.",
     "ceka.lazen.h": "Bylinné lázně",
     "ceka.lazen.p": "Bylinky si nasbíráme v pralese sami. Čeká nás i očista hlínou Mapu.",
     "ceka.kene.h": "Malování kené",
@@ -279,6 +278,8 @@ CS = {
 }
 
 EN = {
+    "ceka.reka.p": "There is only one way to the village, and that is by river. We will also join the traditional fishing.",
+    "had.2": "Ssss. There is only one way to the village, and that is by river.",
     "ceka.samauma.h": "Samaúma",
     "ceka.samauma.p": "We will visit the Samaúma, one of the tallest trees near the village. For the Huni Kuin it is home to many spirits and deeply revered.",
     "denik.1.t": "16/4/2025, Wednesday",
@@ -319,7 +320,6 @@ EN = {
     "ceka.letadlo.p": "A plane this small takes us from Tarauacá to Jordão.",
     "prakt.hygiena.dt": "Where will we wash?",
     "had.1": "Ssss. Huni Kuin means the true people.",
-    "had.2": "Ssss. The river is the only way to the village.",
     "had.3": "Ssss. There's hardly any signal. I don't miss it.",
     "had.4": "Ssss. Eight of you at most.",
     "nav.cesta": "How we get there",
@@ -390,8 +390,6 @@ EN = {
     "fakt.do": "Sign-ups",
     "fakt.do.v": "until 3 Jan 2027",
     "ceka.reka.h": "River and fishing",
-    "ceka.reka.p": "The river is the only way to the village. We also join "
-                   "the traditional fishing.",
     "ceka.lazen.h": "Herbal baths",
     "ceka.lazen.p": "We gather the herbs in the forest ourselves. There is a Mapu clay "
                     "cleansing too.",
