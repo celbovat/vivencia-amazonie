@@ -560,3 +560,23 @@ h3 { font-family: var(--nadpis); }
   #cena { overflow: hidden; }
   #cena > .col { position: relative; z-index: 1; }
 }
+
+/* ---- telefon: cesta shora dolů podél řeky, bez klikání ---- */
+.svisle { display: none; }
+@media (max-width: 59.99rem) {
+  #cesta .trasa, #cesta [data-i18n="cesta.vyzva"] { display: none; }
+  .svisle { display: block; list-style: none; margin: 1.75rem 0 0; padding: 0; counter-reset: none; }
+  .svisle__zast { position: relative; padding: 0 0 0.5rem 3.75rem; min-height: 3rem; }
+  /* řeka mezi zastávkami: vlnitá přerušovaná čára */
+  .svisle__zast:not(:last-child)::before {
+    content: ""; position: absolute; left: calc(1.4rem - 7px); top: 3rem; bottom: 0; width: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='44'%3E%3Cpath d='M7 0C13 11 13 11 7 22S1 33 7 44' fill='none' stroke='%23528E82' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='3 5'/%3E%3C/svg%3E") center top / 14px 44px repeat-y;
+  }
+  .svisle__krouzek { position: absolute; left: 0; top: 0; width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 2px solid var(--green); background: var(--papir); color: var(--green); display: grid; place-items: center; }
+  .svisle__krouzek svg { width: 1.35rem; height: 1.35rem; }
+  .svisle__zast--start .svisle__krouzek { background: var(--orange); border-color: var(--orange); color: var(--cream); }
+  .svisle__zast:last-child .svisle__krouzek { background: var(--green); color: var(--cream); }
+  .svisle h3 { font-size: 1.1rem; line-height: 1.3; color: var(--green); margin: 0.55rem 0 0.35rem; }
+  .svisle p { font-size: 0.98rem; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+  .svisle__spoj { display: inline-block; margin: 0.9rem 0 1.1rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #2F6B5F; }
+}

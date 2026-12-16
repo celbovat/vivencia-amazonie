@@ -263,6 +263,19 @@ def karty_cesta():
         for klic, _, _ in ZASTAVKY)
 
 
+def cesta_svisle():
+    """telefon: cela cesta shora dolu podel reky, kazda zastavka rovnou se svym popisem"""
+    kusy = []
+    for i, (klic, ik, spoj) in enumerate(ZASTAVKY):
+        kusy.append(
+            '<li class="svisle__zast%s"><span class="svisle__krouzek">%s</span>%s%s%s</li>' % (
+                " svisle__zast--start" if i == 0 else "", ikona(ik),
+                txt("cesta.%s.h" % klic, "h3"),
+                txt("cesta.%s.p" % klic, "p", html=True),
+                txt("cesta.%s.spoj" % klic, "span", "svisle__spoj") if spoj else ""))
+    return '<ol class="svisle">\n        ' + "\n        ".join(kusy) + "\n      </ol>"
+
+
 def body_vesnice():
     rows = []
     for klic, x, y in SV.HOTSPOTS:
@@ -1071,7 +1084,7 @@ def html_sablona():
 """)
     # klikaci vesnice v unoru neni, jeji obsah je v galerii a v otazkach
     v_od = cesta.index('    <p class="lead">\n      <span class="jen-siroke"')
-    cesta = cesta[:v_od] + "  </div>\n</section>"
+    cesta = cesta[:v_od] + "    {cesta_svisle}\n  </div>\n</section>"
     html = HTML[:od] + jednou(T.TELO, "@@CESTA@@", cesta) + HTML[do:]
     html = jednou(html, "</head>",
         '<link rel="preconnect" href="https://fonts.googleapis.com" />\n'
@@ -1259,7 +1272,7 @@ def sestav():
         # ---- 3. cesta a vesnice -------------------------------------------
         cesta_nadpis=txt("cesta.nadpis", "h2", "nadpis-sekce"),
         cesta_vyzva=txt("cesta.vyzva", "p", "lead"),
-        trasa=trasa(), karty_cesta=karty_cesta(), zavrit=CS["zavrit"],
+        trasa=trasa(), karty_cesta=karty_cesta(), cesta_svisle=cesta_svisle() if VYPRAVA == "unor" else "", zavrit=CS["zavrit"],
         vyzva_s=CS["vesnice.vyzva.siroke"], vyzva_u=CS["vesnice.vyzva.uzke"],
         scena=SV.svg(), body=body_vesnice(),
         karty_vesnice=karty_vesnice(), chipy=chipy_vesnice(),
