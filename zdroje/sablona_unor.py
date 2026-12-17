@@ -499,7 +499,8 @@ SKRIPT = """
      klikatou drahu, takze telo jde presne tudy, kudy prosla hlava. */
   (function had() {
     var c = document.getElementById("had");
-    if (!c || !c.getContext || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!c || !c.getContext) return;
+    /* had se ukazuje vsem stejne, i tem, kdo maji v telefonu omezeny pohyb (prani Terezy) */
     var g = c.getContext("2d"), kresba = null, zije = null, veta = 0, rec = document.getElementById("had-rec");
     var POPRVE = 14000, MEZI = 55000;
     /* na telefonu se stranka projede rychleji, had proto vyleze driv a casteji */
