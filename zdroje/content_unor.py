@@ -13,6 +13,7 @@ Ceny v anglictine jsou v dolarech, protoze tak je ma anglicka brozura.
 PROGRAM = ["u1", "u2", "u3", "u4", "u5", "u6"]
 
 CS = {
+    "ceka.lazen.p": "Dostaneme lázeň z bylin z džungle, která nám pomůže smýt starou energii.",
     "ceka.ceremonie.h": "Tradiční ceremonie",
     "ceka.ceremonie.p": "Zúčastníme se tradičních ceremonií Huni Kuin. Účast je vždy dobrovolná.",
     "ceka.let.p": "Prales, který je domovem a učitelem místních lidí již po staletí.",
@@ -127,7 +128,6 @@ CS = {
     "fakt.do.v": "do 3. 1. 2027",
     "ceka.reka.h": "Řeka a rybolov",
     "ceka.lazen.h": "Bylinné lázně",
-    "ceka.lazen.p": "Bylinky si nasbíráme v pralese sami. Čeká nás i očista hlínou Mapu.",
     "ceka.kene.h": "Malování kené",
     "ceka.kene.p": "Posvátné vzory Huni Kuin dostaneme na tělo i my.",
     "ceka.tance.h": "Písně a tance",
@@ -279,6 +279,7 @@ CS = {
 }
 
 EN = {
+    "ceka.lazen.p": "We'll receive a bath of jungle herbs to help us wash away old energy.",
     "ceka.ceremonie.h": "Traditional ceremonies",
     "ceka.ceremonie.p": "We'll take part in traditional Huni Kuin ceremonies. Taking part is always voluntary.",
     "ceka.reka.p": "The river is the only way to the village. We'll also join in traditional fishing.",
@@ -409,8 +410,6 @@ EN = {
     "fakt.do.v": "until 3 Jan 2027",
     "ceka.reka.h": "River and fishing",
     "ceka.lazen.h": "Herbal baths",
-    "ceka.lazen.p": "We gather the herbs in the forest ourselves. There is a Mapu clay "
-                    "cleansing too.",
     "ceka.kene.h": "Kené painting",
     "ceka.kene.p": "We too receive the sacred Huni Kuin patterns on our skin.",
     "ceka.tance.h": "Songs and dances",
