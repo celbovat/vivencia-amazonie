@@ -37,6 +37,10 @@ Brožuru posílá `functions/api/brozura.js` přes stejnou funkci na hlavním we
 Přihláška z ní posílá `termin: "unor-2027"`, podle toho má e-mail pořadatelům
 jiný předmět a řádek „Termín". Složka `unor/` není v gitu, staví ji CI.
 Náhled odkazu je `nahled-unor.jpg`.
+Program výpravy (`#program`, před cenou) skládá `program_unor()` v `build.py`
+z klíčů `program.p1` až `program.p9` a `program.vesnice`; data musí sedět se sekcí `#cesta`.
+Nadpisy mají být podle brandbooku v Cy Grotesk Wide, soubor pro web ale nemáme,
+takže je zastupuje Archivo rozšířené na 125 % z Google Fonts (`--nadpis` ve `styles_unor.css`).
 
 ## Peruánská verze
 

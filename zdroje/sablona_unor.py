@@ -7,7 +7,8 @@ co jeste nevi. Posledni je prihlaska a za ni uz nic neodvadi.
 Plne oranzove tlacitko znamena vsude hovor, obrysove brozuru.
 
 Plochy se stridaji podle brandbooku, zadne dve stejne nejsou vedle sebe:
-video, papir, kremova, papir, tyrkysova, kremova, zelena, papir, zluta.
+video, papir, kremova, papir, zluta, tyrkysova, zelena (program), kremova, zelena,
+papir, zluta. Program stoji pred cenou: nejdriv co a kdy, pak za kolik.
 Sekce #cesta ma styl prosincove stranky, jen se jinak proklikava.
 Slozene zavorky vyplni build.py pres str.format.
 """
@@ -111,19 +112,6 @@ TELO = """<header class="hero band" id="hero">
 
 @@CESTA@@
 
-<section class="denik band" id="denik" data-usek="usek.denik">
-  <div class="col col--siroky denik__mrizka">
-    {denik_foto}
-    <div class="denik__text">
-      {denik_nadpis}
-      {denik_uvod}
-      <dl>{denik_zapisy}</dl>
-      {denik_pozn}
-    </div>
-    <div class="denik__fotky">{denik_fotky}</div>
-  </div>
-</section>
-
 <section class="bily band grain" id="lide" data-usek="usek.lide">
   <div class="col col--siroky">
     {lide_nadpis}
@@ -138,6 +126,19 @@ TELO = """<header class="hero band" id="hero">
       {vyzva_lide}
       <a class="cta" href="#prihlaska" data-misto="lidé" data-i18n="cta.hovor">{cta_hovor}</a>
     </div>
+  </div>
+</section>
+
+<section class="denik band" id="denik" data-usek="usek.denik">
+  <div class="col col--siroky denik__mrizka">
+    {denik_foto}
+    <div class="denik__text">
+      {denik_nadpis}
+      {denik_uvod}
+      <dl>{denik_zapisy}</dl>
+      {denik_pozn}
+    </div>
+    <div class="denik__fotky">{denik_fotky}</div>
   </div>
 </section>
 
@@ -166,6 +167,22 @@ TELO = """<header class="hero band" id="hero">
         {bezpeci_p3}
       </details>
     </div>
+  </div>
+</section>
+
+<section class="tmavy band" id="program" data-usek="usek.program">
+  <div class="col col--siroky program">
+    <div class="program__hlava">
+      {program_nadpis}
+      {program_uvod}
+      <div class="program__brozura">
+        {program_brozura}
+        <a class="cta cta--duch" href="{brozura}" data-brozura="program" data-i18n="cta.brozura">{cta_brozura}</a>
+      </div>
+    </div>
+    <ol class="program__dny">
+        {program_dny}
+    </ol>
   </div>
 </section>
 

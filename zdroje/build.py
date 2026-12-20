@@ -337,8 +337,6 @@ def program():
 
 
 LIDE = ["tamani", "shane", "yube", "chico"]
-if VYPRAVA == "unor":
-    LIDE.insert(2, "bixku")
 
 
 def lide():
@@ -410,7 +408,28 @@ NAV = [("kam", "nav.kam"), ("cesta", "nav.cesta"), ("lide", "nav.lide"),
        ("provas", "nav.provas"), ("prihlaska", "nav.cena"), ("otazky", "nav.otazky")]
 if VYPRAVA == "unor":
     NAV = [("kam", "nav.kam"), ("cesta", "nav.cesta"), ("lide", "nav.lide"),
-           ("cena", "nav.cena"), ("otazky", "nav.otazky")]
+           ("program", "nav.program"), ("cena", "nav.cena"), ("otazky", "nav.otazky")]
+
+
+# Unorovy program: cela vyprava po dnech, deset dni ve vesnici jako body.
+# Data jsou z textu sekce #cesta a FAQ (z brozury), aby si nikde neodporovala.
+PROGRAM_UNOR = ["p1", "p2", "p3", "p4", "p5", "vesnice", "p7", "p8", "p9"]
+PROGRAM_VESNICE = ["u2", "u3", "u4", "u5"]
+
+
+def program_unor():
+    radky = []
+    for d in PROGRAM_UNOR:
+        if d == "vesnice":
+            body = "".join(txt("program.%s" % u, "li") for u in PROGRAM_VESNICE)
+            obsah = '%s<ul class="program__body">%s</ul>' % (txt("program.vesnice", "p", "program__co"), body)
+            cls = "program__den program__den--vesnice"
+        else:
+            obsah = txt("program.%s" % d, "p", "program__co")
+            cls = "program__den"
+        radky.append('<li class="%s">%s<div>%s</div></li>' % (
+            cls, txt("program.%s.t" % d, "p", "program__kdy"), obsah))
+    return "\n        ".join(radky)
 
 
 def navigace():
@@ -1089,7 +1108,7 @@ def html_sablona():
     html = jednou(html, "</head>",
         '<link rel="preconnect" href="https://fonts.googleapis.com" />\n'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n'
-        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap" />\n'
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400..700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" />\n'
         "</head>")
     # plavba ceka schovana, pusti ji az odkaz ?znovu
     html = jednou(html, '<div class="pristav" id="pristav">',
@@ -1118,6 +1137,10 @@ def unor_klice():
         uvod_siroky=soubor("uvod-siroky.mp4"), uvod_vysoky=soubor("uvod-vysoky.mp4"),
         uvod_foto_siroky=soubor("uvod-siroky.jpg"), uvod_foto_vysoky=soubor("uvod-vysoky.jpg"),
         pauza=CS["hero.pauza"],
+        program_nadpis=txt("program.nadpis", "h2", "nadpis-sekce"),
+        program_uvod=txt("program.uvod", "p", "lead"),
+        program_dny=program_unor(),
+        program_brozura=txt("program.brozura", "p"),
         cta_hovor=CS["cta.hovor"], cta_brozura=CS["cta.brozura"],
         f_mist=txt("fakt.mist", "dt"), f_mist_v=txt("fakt.mist.v", "dd"),
         f_do=txt("fakt.do", "dt"), f_do_v=txt("fakt.do.v", "dd"),

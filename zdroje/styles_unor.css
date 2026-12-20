@@ -13,13 +13,16 @@
   --papir: #FBF9F4;
   --krem-text: rgba(255, 242, 217, 0.88);
   --linka: rgba(31, 60, 54, 0.2);
-  /* Cy Grotesk Wide je placené a soubor pro web nemáme. Až bude, stačí
-     přidat @font-face a nadpisy se přepnou samy. */
-  --nadpis: "Cy Grotesk Wide", "Quicksand", "Hanken Grotesk", system-ui, sans-serif;
+  /* Brandbook chce Cy Grotesk Wide, ale soubor pro web nemáme. Do té doby
+     ho zastupuje Archivo rozšířené na 125 % (Google Fonts), je mu nejpodobnější.
+     Až Cy Grotesk bude, stačí přidat @font-face a nadpisy se přepnou samy. */
+  --nadpis: "Cy Grotesk Wide", "Archivo", "Quicksand", "Hanken Grotesk", system-ui, sans-serif;
   --font: "Quicksand", "Hanken Grotesk", system-ui, sans-serif;
   --osa: 0rem;
 }
 body { font-weight: 500; padding-left: 0; }
+/* šířka platí jen pro Archivo, Quicksand ani Hanken osu šířky nemají */
+html { font-stretch: 125%; }
 .osa { display: none !important; }
 #cesta { --font: "Hanken Grotesk", system-ui, -apple-system, sans-serif; font-family: var(--font); font-weight: 400; }
 
@@ -174,7 +177,7 @@ h3 { font-family: var(--nadpis); }
   .vedeni { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
   .vedeni .clovek { grid-template-columns: 13rem 1fr; gap: 1.5rem; align-items: center; }
   .vedeni .clovek h3 { font-size: 1.4rem; }
-  .lide { grid-template-columns: repeat(5, 1fr); column-gap: 1.5rem; }
+  .lide { grid-template-columns: repeat(4, 1fr); column-gap: 1.5rem; }
   .lide .clovek,
   .lide .clovek:not(.clovek--pruvodce):nth-child(odd):has(+ .clovek--pruvodce) { grid-column: auto; display: block; }
   .lide .clovek__foto { margin-bottom: 0.9rem; }
@@ -328,6 +331,8 @@ h3 { font-family: var(--nadpis); }
 .lista__nav { gap: 1.4rem; }
 .lista__popis { font-family: var(--nadpis); letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
 @media (min-width: 58rem) { .lista__popis { order: 1; margin: 0; } .lista .zvuk { display: none; } .lista .jazyk { order: 2; } .lista .cta { order: 3; } }
+/* odkazy se do lišty vejdou až od 1200 px, jinak by vytlačily tlačítko hovoru z obrazovky */
+@media (min-width: 58rem) and (max-width: 74.99rem) { .lista__nav { display: none; } .lista .jazyk { margin-left: auto; } }
 @media (max-width: 57.99rem) {
   .band[id] { scroll-margin-top: 0; }
   .lista { top: auto; bottom: 0; translate: 0 110%; border-bottom: 0; border-top: 1px solid rgba(255, 242, 217, 0.2); padding-bottom: calc(0.55rem + env(safe-area-inset-bottom)); }
@@ -623,4 +628,28 @@ h3 { font-family: var(--nadpis); }
   }
   .denik__fotky figure + figure::before { rotate: -6deg; background: rgba(237, 110, 44, 0.45); }
   .denik figcaption { font-size: 0.88rem; line-height: 1.35; font-weight: 600; margin-top: 0.5rem; }
+}
+
+/* ---- program: celá výprava na jeden pohled, před cenou ---- */
+#program { padding-block: clamp(4rem, 9vw, 7rem); }
+.program { display: grid; gap: 2.5rem; }
+.program__hlava .lead { margin-top: 1rem; font-size: 1.15rem; }
+.program__brozura { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 242, 217, 0.2); }
+.program__brozura p { font-family: var(--nadpis); font-weight: 600; font-size: 1.1rem; color: var(--cream); margin: 0 0 1rem; }
+.program__dny { list-style: none; margin: 0; padding: 0; }
+.program__den { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 0.95rem 0; border-top: 1px solid rgba(255, 242, 217, 0.16); }
+.program__den:first-child { border-top: 0; padding-top: 0; }
+.program__kdy { margin: 0; white-space: nowrap; font-family: var(--nadpis); font-weight: 600; color: var(--yellow); font-variant-numeric: tabular-nums; line-height: 1.5; }
+.program__co { margin: 0; color: var(--cream); line-height: 1.5; }
+.program__den--vesnice { margin: 0.4rem 0; padding: 1.2rem 1.25rem; border: 0; border-radius: 4px; background: rgba(255, 242, 217, 0.08); grid-template-columns: 7.25rem 1fr; }
+.program__den--vesnice + .program__den { border-top: 0; }
+.program__den--vesnice .program__co { font-family: var(--nadpis); font-weight: 700; font-size: 1.15rem; }
+.program__body { margin: 0.6rem 0 0; padding: 0; list-style: none; }
+.program__body li { position: relative; padding-left: 1.1rem; margin-top: 0.4rem; color: var(--krem-text); line-height: 1.5; }
+.program__body li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--yellow); }
+@media (max-width: 29.99rem) {
+  .program__den, .program__den--vesnice { grid-template-columns: 1fr; gap: 0.15rem; }
+}
+@media (min-width: 60rem) {
+  .program { grid-template-columns: 1fr 1.35fr; column-gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
 }
