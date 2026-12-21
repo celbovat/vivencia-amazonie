@@ -176,10 +176,10 @@ CS = {
     "platby.1.t": "Záloha 20 000 Kč",
     "platby.1.d": "do 7 dnů od rezervace",
     "platby.2.t": "Doplatek 55 000 Kč",
-    "platby.2.d": "do 6. 1. 2027",
+    "platby.2.d": "do 18. 1. 2027",
     "platby.3.t": "Letenka 21 000 až 25 000 Kč",
     "platby.3.d": "obvyklá cena z Prahy do São Paula a zpět, kupujete si ji sami",
-    "platby.4.t": "Storno do 4. 1. 2027",
+    "platby.4.t": "Storno do 12. 1. 2027",
     "platby.4.d": "Vracíme vše kromě již vynaložených nákladů. Později platby "
                   "nevracíme, místo ale můžete převést na náhradníka.",
     "cena.nezahrnuje.nadpis": "V ceně není",
@@ -271,8 +271,8 @@ CS = {
     "cena.vcene.1": "všechny vnitrostátní přelety po Brazílii",
     "cena.nezahrnuje.1": "letenku z Česka do São Paula a zpět",
     "cena.platba.1": "Záloha 20 000 Kč do 7 dnů od rezervace. Tím máte místo jisté.",
-    "cena.platba.2": "Doplatek 55 000 Kč do 6. 1. 2027.",
-    "cena.storno.p": "Do 4. 1. 2027 vracíme vše kromě již vynaložených nákladů. "
+    "cena.platba.2": "Doplatek 55 000 Kč do 18. 1. 2027.",
+    "cena.storno.p": "Do 12. 1. 2027 vracíme vše kromě již vynaložených nákladů. "
                      "Později už platby nevracíme, místo lze však převést na "
                      "náhradníka.",
     "kroky.1.p": "Vyplňte formulář nebo napište na hello@curadafloresta.org. "
@@ -464,9 +464,9 @@ EN = {
     "platby.1.t": "Deposit $900",
     "platby.1.d": "within 7 days of booking",
     "platby.2.t": "Balance $2,450",
-    "platby.2.d": "by 6 January 2027",
+    "platby.2.d": "by 18 January 2027",
     "platby.3.t": "Flight $950 to 1,150",
-    "platby.4.t": "Cancellation until 4 January 2027",
+    "platby.4.t": "Cancellation until 12 January 2027",
     "platby.4.d": "We refund everything except costs already incurred. After that "
                   "payments are non-refundable, but you can transfer your place "
                   "to someone else.",
@@ -546,8 +546,8 @@ EN = {
     "cena.nezahrnuje.1": "your flight to São Paulo and back",
     "cena.platba.1": "A deposit of $900 within 7 days of booking. That secures "
                      "your place.",
-    "cena.platba.2": "The balance of $2,450 by 6 January 2027.",
-    "cena.storno.p": "Until 4 January 2027 we refund everything except costs "
+    "cena.platba.2": "The balance of $2,450 by 18 January 2027.",
+    "cena.storno.p": "Until 12 January 2027 we refund everything except costs "
                      "already incurred. After that payments are non-refundable, "
                      "but your place can be transferred to someone else.",
     "kroky.1.p": "Fill in the form or write to hello@curadafloresta.org. "
