@@ -122,7 +122,7 @@ CS = {
     "sticky.label": "3. až 19. 2. 2027 · 75 000 Kč",
     "nav.lide": "S kým jedete",
     "fakt.do": "Přihlášky",
-    "fakt.do.v": "do 3. 1. 2027",
+    "fakt.do.v": "do 11. 1. 2027",
     "ceka.reka.h": "Řeka a rybolov",
     "ceka.lazen.h": "Bylinné lázně",
     "ceka.kene.h": "Malování kené",
@@ -276,7 +276,7 @@ CS = {
                      "Později už platby nevracíme, místo lze však převést na "
                      "náhradníka.",
     "kroky.1.p": "Vyplňte formulář nebo napište na hello@curadafloresta.org. "
-                 "<strong>Přihlásit se dá do neděle 3. 1. 2027.</strong>",
+                 "<strong>Přihlásit se dá do pondělí 11. 1. 2027.</strong>",
     "kroky.3.h": "Letenka do São Paula",
     "kroky.3.p": "Pomůžeme vám najít vhodnou letenku do São Paula, takže s tím "
                  "nebudete mít žádné starosti.",
@@ -424,7 +424,7 @@ EN = {
     "sticky.label": "3 to 19 Feb 2027 · $3,350",
     "nav.lide": "Who you travel with",
     "fakt.do": "Sign-ups",
-    "fakt.do.v": "until 3 Jan 2027",
+    "fakt.do.v": "until 11 Jan 2027",
     "ceka.reka.h": "River and fishing",
     "ceka.lazen.h": "Herbal baths",
     "ceka.kene.h": "Kené painting",
@@ -551,7 +551,7 @@ EN = {
                      "already incurred. After that payments are non-refundable, "
                      "but your place can be transferred to someone else.",
     "kroky.1.p": "Fill in the form or write to hello@curadafloresta.org. "
-                 "<strong>Sign-ups close on Sunday 3 January 2027.</strong>",
+                 "<strong>Sign-ups close on Monday 11 January 2027.</strong>",
     "kroky.3.h": "Your flight to São Paulo",
     "pas1.alt": "A canoe on the Jordão river under the trees",
     "pas1.pop": "The Jordão river, the only way to the village",
