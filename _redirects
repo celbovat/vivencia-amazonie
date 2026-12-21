@@ -1,2 +1,4 @@
-/peru /?from=peru 302
-/peru/ /?from=peru 302
+/peru /december/?from=peru 302
+/peru/ /december/?from=peru 302
+/unor / 302
+/unor/* /:splat 302

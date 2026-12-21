@@ -171,7 +171,15 @@ MAIL = "hello@curadafloresta.org"
 WA = "420734490078"
 
 # Adresa stranky. Pri prechodu na vlastni domenu se meni JEN tady.
-ADRESA = "https://journey.curadafloresta.org/" + (VYPRAVA + "/" if VYPRAVA else "")
+# Od 21. 12. 2026 je na hlavni adrese unor a prosinec bydli v december/.
+ADRESA = "https://journey.curadafloresta.org/" + ("" if VYPRAVA == "unor" else "december/")
+
+# Vytistene peruanske QR kody vedou na hlavni adresu s ?from=peru. Ta verze je
+# soucasti prosincove stranky a _redirects podle parametru presmerovat neumi.
+PRESMERUJ_PERU = """<script>
+if (/[?&]from=peru\\b/.test(location.search)) location.replace("/december/" + location.search + location.hash);
+</script>
+""" if VYPRAVA == "unor" else ""
 HRA = "https://cesta.curadafloresta.org/hra/"
 HRA_EN = "https://cesta.curadafloresta.org/en/hra/"
 
@@ -466,7 +474,7 @@ HTML = """<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>{jmeno}</title>
+{presmeruj_peru}<title>{jmeno}</title>
 <meta name="description" content="{desc}" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Cura da Floresta" />
@@ -1236,7 +1244,7 @@ def sestav():
         hero_foto=HERO_FOTO, rm_hero=atr_rozmer(RM_HERO),
         jacare=IMG_JACARE, rm_jacare=atr_rozmer(RM_JACARE),
         had=IMG_HAD, rm_had=atr_rozmer(RM_HAD), hlas=HLAS,
-        mail=MAIL, wa=WA, adresa=ADRESA,
+        mail=MAIL, wa=WA, adresa=ADRESA, presmeruj_peru=PRESMERUJ_PERU,
         alt="Vesnice Chico Curumim shora, doškové chýše u řeky Jordão",
         texty=json.dumps({"cs": do_stranky(CS), "en": do_stranky(EN), "pe": PE},
                          ensure_ascii=False),

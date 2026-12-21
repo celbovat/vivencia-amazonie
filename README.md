@@ -3,7 +3,7 @@
 Jednostránková pozvánka na výpravu do vesnice Chico Curumim na řece Jordão
 v brazilském Acre, 20. 12. 2026 až 3. 1. 2027.
 
-Živě: https://journey.curadafloresta.org/ (Cloudflare Pages, nasazuje se samo z main)
+Živě: https://journey.curadafloresta.org/december/ (Cloudflare Pages, nasazuje se samo z main)
 
 `index.html` je celá stránka v jednom souboru. Písma, fotky, zvuk i mapová
 data jsou v něm vložené přímo, takže si stránka při načtení nesahá nikam ven.
@@ -11,7 +11,7 @@ Proto má skoro 3 MB, a proto funguje i bez připojení.
 
 ## Únorová výprava
 
-`journey.curadafloresta.org/unor/` je stejná stránka pro výpravu 3. až 19. 2.
+`journey.curadafloresta.org/` (stará adresa `/unor/` sem přesměruje) je stejná stránka pro výpravu 3. až 19. 2.
 2027. Staví se ze stejných zdrojů:
 
 ```bash
@@ -45,7 +45,7 @@ takže je zastupuje Archivo rozšířené na 125 % z Google Fonts (`--nadpis` ve
 ## Peruánská verze
 
 `journey.curadafloresta.org/peru` (přesměruje se přes `_redirects`) a
-`?from=peru` (QR na peruánských letácích a deckách) otevřou variantu pro
+`?from=peru` (z hlavní adresy přesměruje na `/december/`; QR na peruánských letácích a deckách) otevřou variantu pro
 turisty v Peru: jen anglicky, start v Puerto Maldonado sdíleným autem, ceny
 „on request“, doplatek do týdne od rezervace, storno 30 dní. Texty jsou ve
 slovníku `PE` v `content.py`, který přepisuje jen vybrané klíče z `EN`.

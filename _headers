@@ -11,8 +11,8 @@
 /media/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Totez pro unorovou stranku, ktera ma vlastni slozku media.
-/unor/media/*
+# Totez pro prosincovou stranku, ktera ma vlastni slozku media.
+/december/media/*
   Cache-Control: public, max-age=31536000, immutable
 
 # Nahled odkazu si tahaji roboti WhatsAppu a spol., otisk v nazvu nema
@@ -20,5 +20,5 @@
 /nahled.jpg
   Cache-Control: public, max-age=86400
 
-/unor/nahled.jpg
+/december/nahled.jpg
   Cache-Control: public, max-age=86400

@@ -13,7 +13,8 @@
 
 const ODESILATEL = { email: 'hello@curadafloresta.org', name: 'Cura da Floresta' };
 const LIST_ZALOHA = 4;
-const ADRESA = 'https://journey.curadafloresta.org/';
+// Sběr e-mailů je jen na prosincové stránce, odkaz v uvítání vede na ni.
+const ADRESA = 'https://journey.curadafloresta.org/december/';
 
 const orez = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
 

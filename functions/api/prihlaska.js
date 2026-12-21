@@ -15,7 +15,7 @@
 const ODESILATEL = { email: 'hello@curadafloresta.org', name: 'Přihláška z pozvánky' };
 const KOMU = { email: 'hello@curadafloresta.org', name: 'Cura da Floresta' };
 const PREDMET = 'Přihláška: Amazonie 20. 12. 2026 – 3. 1. 2027';
-// Další výpravy na stejné doméně (journey.curadafloresta.org/unor/) posílají
+// Další výpravy na stejné doméně (únor na journey.curadafloresta.org/) posílají
 // v těle `termin`. Bez něj jde o prosincovou stránku, která ho neposílá.
 const TERMINY = {
   'unor-2027': { predmet: 'Přihláška: Amazonie 3. až 19. 2. 2027', popis: '3. až 19. 2. 2027 (únorová stránka)' },

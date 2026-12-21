@@ -60,10 +60,13 @@ jobs:
       - name: Připravit, co se nahraje
         run: |
           mkdir -p dist
-          cp index.html nahled.jpg _headers _redirects dist/
-          cp -r media dist/media
-          cp -r unor dist/unor
-          cp nahled-unor.jpg dist/unor/nahled.jpg
+          # únor na hlavní adrese, prosinec v december/
+          cp -r unor/. dist/
+          cp nahled-unor.jpg dist/nahled.jpg
+          cp _headers _redirects dist/
+          mkdir -p dist/december
+          cp index.html nahled.jpg dist/december/
+          cp -r media dist/december/media
 
       - name: Nasadit na Cloudflare Pages
         id: nasazeni
@@ -79,7 +82,7 @@ jobs:
             echo "### Nasazeno"
             echo ""
             echo "- Cloudflare: ${{ steps.nasazeni.outputs.deployment-url }}"
-            echo "- Živě: https://journey.curadafloresta.org/"
-            echo "- Únor: https://journey.curadafloresta.org/unor/"
-            echo "- Velikost index.html: $(( $(wc -c < dist/index.html) / 1024 )) kB"
+            echo "- Únor: https://journey.curadafloresta.org/"
+            echo "- Prosinec: https://journey.curadafloresta.org/december/"
+            echo "- Velikost únorového index.html: $(( $(wc -c < dist/index.html) / 1024 )) kB"
           } >> "$GITHUB_STEP_SUMMARY"
