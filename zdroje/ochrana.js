@@ -62,7 +62,7 @@
   }
 
   /* overeni(prvek, akce): připraví ověření a vrátí funkci token(jazyk, vyzva).
-     Ta čeká nejvýš 8 s, a když se ověření nepovede, vrátí "". Formulář se
+     Ta čeká nejvýš 15 s (na živém webu trvalo ověření i 6 s), a když se ověření nepovede, vrátí "". Formulář se
      odešle vždycky, jen server pak místo e-mailu vydá brožuru rovnou.
      Když si Turnstile řekne o kliknutí, zavolá se vyzva() a čeká se déle. */
   function overeni(prvek, akce) {
@@ -95,7 +95,7 @@
         function hlidej(ms) { clearTimeout(cas); cas = setTimeout(function () { konec(""); }, ms); }
         ceka = konec;
         ceka.vyzva = function () { hlidej(90000); if (vyzva) vyzva(); };
-        if (klika) ceka.vyzva(); else hlidej(8000);
+        if (klika) ceka.vyzva(); else hlidej(15000);
       }).then(function (t) {
         /* token platí jen jednou, pro další odeslání si vzít nový */
         hotovy = "";
