@@ -3,7 +3,7 @@
 (function (koren) {
   /* Veřejný klíč Turnstile. Prázdný = ověření se nenačítá a brožura
      se místo e-mailu vydá na stránce. */
-  var SITEKEY = "";
+  var SITEKEY = "0x4AAAAAAHBTe754xqQ7G1fK";
 
   /* ---- překlepy: jen nabídnout, nikdy neblokovat ---- */
   var JISTE = {
