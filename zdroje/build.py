@@ -63,6 +63,11 @@ def atr_rozmer(rm):
     return ' width="%d" height="%d"' % rm if rm else ""
 
 
+# Pri nasazeni 21. 12. 2026 si Cloudflare pod adresami techto fotek ulozil na rok
+# HTML stranku misto obrazku. Pripona jim da novou adresu, kterou nikdo v cache nema.
+NOVA_ADRESA = {"g-lazen.jpg", "g-jidlo.jpg", "d-pleteni.jpg", "prilet.jpg"}
+
+
 def uloz(jmeno, data):
     """Zapise asset vedle stranky a vrati cestu, kterou ma dat do HTML.
 
@@ -71,6 +76,8 @@ def uloz(jmeno, data):
     jmeno. Bez otisku by se muselo vybirat mezi cachovanim a aktualnosti."""
     zaklad, _, pripona = jmeno.rpartition(".")
     otisk = hashlib.sha256(data).hexdigest()[:8]
+    if jmeno in NOVA_ADRESA:
+        otisk += "-2"
     cele = "%s.%s.%s" % (zaklad, otisk, pripona)
     (MEDIA / cele).write_bytes(data)
     return "media/" + cele
@@ -1113,11 +1120,6 @@ def html_sablona():
     v_od = cesta.index('    <p class="lead">\n      <span class="jen-siroke"')
     cesta = cesta[:v_od] + "    {cesta_svisle}\n  </div>\n</section>"
     html = HTML[:od] + jednou(T.TELO, "@@CESTA@@", cesta) + HTML[do:]
-    html = jednou(html, "</head>",
-        '<link rel="preconnect" href="https://fonts.googleapis.com" />\n'
-        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n'
-        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400..700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" />\n'
-        "</head>")
     # plavba ceka schovana, pusti ji az odkaz ?znovu
     html = jednou(html, '<div class="pristav" id="pristav">',
                   '<div class="pristav" id="pristav" hidden>')
@@ -1222,6 +1224,11 @@ def css_stranky():
                 (A / "unor" / "papir.webp").read_bytes()).decode())
         radky.append("  --cop: url(data:image/png;base64,%s);" % COP)
         css += "\n:root {\n" + "\n".join(radky) + "\n}\n"
+        if VYPRAVA == "unor":
+            # Terezin rukopis; jen na velke nadpisy
+            css += ('@font-face { font-family: "Roots Hand"; font-display: swap; '
+                    'src: url(data:font/ttf;base64,%s) format("truetype"); }\n' % base64.b64encode(
+                        (A / "unor" / "RootsHand.ttf").read_bytes()).decode())
     return css
 
 
