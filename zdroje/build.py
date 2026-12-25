@@ -1088,7 +1088,8 @@ def js_stranky():
     for stare, nove, kolikrat in zameny:
         assert js.count(stare) == kolikrat, (stare, js.count(stare))
         js = js.replace(stare, nove)
-    return js + modul("sablona_unor", "sablona_unor.py").SKRIPT
+    return (js + "\n" + (HERE / "ochrana.js").read_text()
+            + modul("sablona_unor", "sablona_unor.py").SKRIPT)
 
 
 def html_sablona():

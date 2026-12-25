@@ -314,6 +314,10 @@ h1, h2, h3, h4 { font-family: var(--nadpis); font-weight: 600; letter-spacing: -
 .okno__zavrit { position: absolute; top: 0.75rem; right: 0.75rem; width: 44px; height: 44px; border: 0; background: none; color: var(--green); font-size: 1.8rem; line-height: 1; cursor: pointer; }
 .okno__stav { font-weight: 600; margin-top: 1rem; overflow-wrap: anywhere; }
 .okno__stav:empty { display: none; }
+.okno__volby { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+.okno__volby button { min-height: 44px; padding: 0.5rem 1.1rem; border: 1px solid currentColor; background: none; color: inherit; font: inherit; font-size: 1rem; cursor: pointer; }
+.okno__volby button.hlavni { background: var(--green); border-color: var(--green); color: var(--cream); }
+.okno__overeni:empty { display: none; }
 .okno__stav:focus { outline: none; }
 
 /* ---- lišta: nahoře na počítači, dole pod palcem na telefonu ---- */

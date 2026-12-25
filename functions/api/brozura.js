@@ -29,6 +29,9 @@ export async function onRequestPost({ request }) {
       body: JSON.stringify({
         email: orez(telo.email, 254),
         company: orez(telo.company, 120),
+        // Ověření člověka (Turnstile) vyhodnotí hlavní web. Bez něj vrátí PDF
+        // a e-mail neposílá.
+        token: orez(telo.token, 2048),
         lang: telo.lang === 'en' ? 'en' : 'cs',
       }),
     });

@@ -347,6 +347,7 @@ TELO = """<header class="hero band" id="hero">
       <label for="b-firma">Firma</label>
       <input id="b-firma" name="company" type="text" tabindex="-1" autocomplete="off" />
     </div>
+    <div class="okno__overeni" id="b-overeni"></div>
     <button type="submit" class="tlacitko" data-i18n="brozura.odeslat">{brozura_odeslat}</button>
     {brozura_souhlas}
   </form>
@@ -429,6 +430,10 @@ SKRIPT = """
   var stav = document.getElementById("brozura-stav");
   function t(k) { return TEXTY[document.documentElement.lang === "en" ? "en" : "cs"][k]; }
   function mer(u, v) { if (window.mer) window.mer(u, v); }
+  function jazyk() { return document.documentElement.lang === "en" ? "en" : "cs"; }
+  /* overeni cloveka a preklepy resi ochrana.js */
+  var clovek = window.CdfOchrana.overeni(document.getElementById("b-overeni"), "brozura");
+  var nechci = {};
 
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-brozura]");
@@ -440,6 +445,7 @@ SKRIPT = """
     form.hidden = false;
     stav.textContent = "";
     okno.showModal();
+    clovek.priprav(jazyk());
     document.getElementById("b-mail").focus();
   });
   okno.addEventListener("click", function (e) {
@@ -452,20 +458,50 @@ SKRIPT = """
     stav.textContent = casti[0];
     if (uzel) { stav.appendChild(uzel); stav.append(casti[1] || ""); }
   }
+  /* tlacitka pod hlaskou: [[klic textu, trida, co udelat], ...] */
+  function volby(seznam) {
+    var rada = document.createElement("span");
+    rada.className = "okno__volby";
+    seznam.forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = v[1]; b.textContent = t(v[0]);
+      b.addEventListener("click", v[2]);
+      rada.appendChild(b);
+    });
+    stav.appendChild(rada);
+  }
+  var pole = document.getElementById("b-mail");
+  /* kdyz clovek adresu sam prepisuje, nabidka opravy uz neplati */
+  pole.addEventListener("input", function () { stav.textContent = ""; });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var pole = document.getElementById("b-mail"), tl = form.querySelector("button");
     var adresa = pole.value.trim();
     if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$/.test(adresa)) {
       napis(t("brozura.chyba.mail")); pole.focus(); return;
     }
+    var navrh = nechci[adresa] ? "" : window.CdfOchrana.navrhni(adresa);
+    if (!navrh) return posli(adresa);
+    var uzel = document.createElement("strong"); uzel.textContent = navrh;
+    napis(t("brozura.preklep"), uzel);
+    volby([
+      ["brozura.preklep.ano", "hlavni", function () { pole.value = navrh; posli(navrh); }],
+      ["brozura.preklep.ne", "", function () { nechci[adresa] = true; posli(adresa); }]
+    ]);
+    stav.querySelector("button").focus();
+  });
+  function posli(adresa) {
+    var tl = form.querySelector("button[type=submit]");
+    if (tl.disabled) return;
     tl.disabled = true;
     stav.textContent = t("prih.odesilam");
-    window.fetch("/api/brozura", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: adresa, company: document.getElementById("b-firma").value,
-        lang: document.documentElement.lang === "en" ? "en" : "cs" })
+    clovek.token(jazyk(), function () { stav.textContent = t("brozura.robot"); }).then(function (token) {
+      stav.textContent = t("prih.odesilam");
+      return window.fetch("/api/brozura", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: adresa, company: document.getElementById("b-firma").value,
+          token: token, lang: jazyk() })
+      });
     }).then(function (o) {
       return o.json().catch(function () { return {}; }).then(function (d) {
         if (d.error === "email") throw new Error("email");
@@ -474,6 +510,9 @@ SKRIPT = """
         if (d.poslano) {
           uzel = document.createElement("strong"); uzel.textContent = adresa;
           napis(t("brozura.hotovo"), uzel);
+          volby([["brozura.oprav", "", function () {
+            form.hidden = false; stav.textContent = ""; pole.focus();
+          }]]);
         } else {
           uzel = document.createElement("a"); uzel.href = d.pdf; uzel.target = "_blank";
           uzel.rel = "noopener"; uzel.textContent = t("brozura.otevrit");
@@ -488,7 +527,7 @@ SKRIPT = """
       napis(t(spatna ? "brozura.chyba.mail" : "brozura.chyba"));
       mer("brozura_odeslana", { vysledek: spatna ? "adresa" : "chyba" });
     }).then(function () { tl.disabled = false; });
-  });
+  }
 
   /* ---- galerie: listuje se prstem, sipkami nebo tlacitky ---- */
   (function galerie() {
