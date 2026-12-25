@@ -638,3 +638,45 @@ h1, h2, h3, h4 { font-family: var(--nadpis); font-weight: 600; letter-spacing: -
 .mapa__zeme { font-size: clamp(2rem, 1.4rem + 2vw, 2.8rem); }
 /* popisky trasy ze společného stylu jsou verzálkami a prostrkané, tady běžně */
 #cesta * { text-transform: none; letter-spacing: 0; }
+
+/* ================================================================
+   TELEFON
+   ================================================================ */
+@media (max-width: 47.99rem) {
+  /* úvod: nadpis na dva řádky jako na počítači, obě tlačítka vedle sebe a dole kousek dalšího obsahu */
+  .hero { min-height: calc(100vh - 3.5rem); min-height: calc(100svh - 3.5rem); }
+  .hero h1 { font-size: clamp(2.5rem, 12.8vw, 5rem); line-height: 1; }
+  .hero h1 .uvod { white-space: nowrap; }
+  .hero__text { padding-top: 1rem; padding-bottom: 1.5rem; }
+  .hero .hero__sub { margin-top: 0.9rem; font-size: 1.05rem; line-height: 1.45; text-wrap: pretty; }
+  .hero__tlacitka { margin-top: 1.25rem; }
+  .hero__tlacitka, .cena__tlacitka { display: flex; flex-wrap: nowrap; gap: 0.6rem; }
+  .hero__tlacitka .cta, .cena__tlacitka .cta { flex: 1 1 auto; padding-inline: 0.75rem; margin: 0; text-align: center; white-space: nowrap; }
+  .hero .jazyk button { min-width: 44px; min-height: 44px; font-size: 0.9rem; }
+
+  /* kratší stránka: menší mezery mezi sekcemi, datum vedle textu */
+  .bily, .tmavy, .tyrkys, .zluty, #cena, #program { padding-block: 3rem; }
+  .program { gap: 1.75rem; }
+  .program__brozura { margin-top: 1.25rem; padding-top: 1.25rem; }
+  .program__den, .program__den--vesnice { grid-template-columns: 5.6rem 1fr; gap: 0.75rem; padding-block: 0.75rem; }
+  .ptame .jacare-unor { width: 9rem; margin-block: 0.75rem 0; }
+  .lide .clovek { flex-basis: 14rem; }
+
+  #provas .list__bezpeci .podnadpis { margin: 0; }
+  #provas .prokoho__ano { padding-bottom: 0.5rem; }
+  #cena .sloupce__ano { padding-bottom: 0.5rem; }
+  #prihlaska { padding-bottom: 5.5rem; }
+
+  /* hlavní tlačítka ve formuláři a odkazy v patičce přes celou šířku */
+  .pridat__form .cta, .pridat__form .tlacitko, .vyzva .cta { display: flex; justify-content: center; width: 100%; }
+  .paticka__odkaz, .paticka__odkaz--wa { width: 100%; max-width: 20rem; justify-content: center; }
+
+  /* nic pod 15 px */
+  .faktapas dt, .svisle__spoj, .denik__pozn, .denik figcaption, .paticka__odkaz, .paticka__znovu a, .mapa__popis { font-size: 0.95rem; }
+  .lista .cta { font-size: 1rem !important; } /* přebíjí style= ve společné šabloně */
+  .pole input, .pole textarea { font-size: 1rem; }
+}
+/* prstem se listuje samo, šipky jen ukrajovaly místo nadpisu */
+@media (max-width: 47.99rem) and (pointer: coarse) { .listovani__sipky { display: none; } }
+/* nízký telefon: úvodní text o kousek menší, ať se vejdou i tlačítka */
+@media (max-width: 47.99rem) and (max-height: 42rem) { .hero .hero__sub { font-size: 1rem; } .hero__znak { width: 3.6rem; } .hero__pauza { top: 5rem; } }

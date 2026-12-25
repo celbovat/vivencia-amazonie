@@ -39,7 +39,7 @@ jiný předmět a řádek „Termín". Složka `unor/` není v gitu, staví ji C
 Náhled odkazu je `nahled-unor.jpg`.
 Program výpravy (`#program`, před cenou) skládá `program_unor()` v `build.py`
 z klíčů `program.p1` až `program.p9` a `program.vesnice`; data musí sedět se sekcí `#cesta`.
-Velké nadpisy jsou Terezin rukopis Roots Hand (`assets/unor/RootsHand.ttf`, `--rucni` ve `styles_unor.css`),
+Velké nadpisy jsou Terezin rukopis Roots Hand (`assets/unor/RootsHand.woff2`, `--rucni` ve `styles_unor.css`),
 ostatní text je v Hanken Grotesk.
 
 ## Peruánská verze

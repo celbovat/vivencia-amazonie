@@ -1227,8 +1227,8 @@ def css_stranky():
         if VYPRAVA == "unor":
             # Terezin rukopis; jen na velke nadpisy
             css += ('@font-face { font-family: "Roots Hand"; font-display: swap; '
-                    'src: url(data:font/ttf;base64,%s) format("truetype"); }\n' % base64.b64encode(
-                        (A / "unor" / "RootsHand.ttf").read_bytes()).decode())
+                    'src: url(data:font/woff2;base64,%s) format("woff2"); }\n' % base64.b64encode(
+                        (A / "unor" / "RootsHand.woff2").read_bytes()).decode())
     return css
 
 
