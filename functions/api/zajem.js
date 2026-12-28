@@ -13,8 +13,9 @@
 
 const ODESILATEL = { email: 'hello@curadafloresta.org', name: 'Cura da Floresta' };
 const LIST_ZALOHA = 4;
-// Sběr e-mailů je jen na prosincové stránce, odkaz v uvítání vede na ni.
-const ADRESA = 'https://journey.curadafloresta.org/december/';
+// Na hlavní adrese je vždy nejbližší cesta. Mail proto nejmenuje termín ani
+// konkrétní výpravu, ať po jejím skončení nezůstane zastaralý.
+const ADRESA = 'https://journey.curadafloresta.org/';
 
 const orez = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
 
@@ -59,19 +60,20 @@ export function kontakt(telo, listId, kdy) {
 export function uvitaci(jmeno, anglicky) {
   const osloveni = jmeno ? (anglicky ? `Hi ${jmeno},` : `Ahoj ${jmeno},`) : (anglicky ? 'Hi,' : 'Ahoj,');
   const predmet = anglicky
-    ? 'You are on the list - New Year in the Amazon'
-    : 'Jsi na seznamu – Nový rok v Amazonii';
+    ? 'You are on the list: journeys to the Amazon'
+    : 'Jsi na seznamu: cesty do Amazonie';
   const radky = anglicky ? [
     'thank you for leaving us your e-mail.',
-    'We will write when there is something worth writing about: when the programme firms up, '
-      + 'how many places are left, and what the journey will cost.',
+    'We will write when we have news about our journeys to the Amazon. '
+      + 'You will find the dates, programme and price of the next one at the link below.',
     'No newsletters, no marketing. You can unsubscribe from any e-mail with one click.',
   ] : [
     'díky, že jsi nám nechal(a) e-mail.',
-    'Ozveme se, až bude o čem psát: až se ustálí program, kolik zbývá míst a co cesta stojí.',
+    'Ozveme se, až budeme mít novinky o cestách do Amazonie. '
+      + 'Termín, program a cenu té nejbližší najdeš na odkazu níž.',
     'Žádné newslettery, žádný marketing. Odhlásit se dá z každého e-mailu jedním kliknutím.',
   ];
-  const odkaz = anglicky ? 'The invitation' : 'Pozvánka';
+  const odkaz = anglicky ? 'The next journey' : 'Nejbližší cesta';
 
   const htmlContent = `<!DOCTYPE html>
 <html lang="${anglicky ? 'en' : 'cs'}">
