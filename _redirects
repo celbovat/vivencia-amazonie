@@ -1,4 +1,8 @@
-/peru /december/?from=peru 302
-/peru/ /december/?from=peru 302
+/peru /?lang=en&od=peru 302
+/peru/ /?lang=en&od=peru 302
 /unor / 302
 /unor/* /:splat 302
+# Nový rok v Amazonii už začal, všechny odkazy vedou na nejbližší cestu.
+# Prosincová stránka se dál staví; smazáním těchto řádků je zpátky.
+/december / 302
+/december/* / 302

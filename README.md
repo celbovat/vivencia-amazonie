@@ -3,7 +3,8 @@
 Jednostránková pozvánka na výpravu do vesnice Chico Curumim na řece Jordão
 v brazilském Acre, 20. 12. 2026 až 3. 1. 2027.
 
-Živě: https://journey.curadafloresta.org/december/ (Cloudflare Pages, nasazuje se samo z main)
+Cesta už začala: od 28. 12. 2026 adresa `/december/` přesměrovává na nejbližší cestu
+(`_redirects`). Stránka se dál staví, smazáním dvou řádků v `_redirects` je zpátky.
 
 `index.html` je celá stránka v jednom souboru. Písma, fotky, zvuk i mapová
 data jsou v něm vložené přímo, takže si stránka při načtení nesahá nikam ven.
@@ -43,6 +44,9 @@ Velké nadpisy jsou Terezin rukopis Roots Hand (`assets/unor/RootsHand.woff2`, `
 ostatní text je v Hanken Grotesk.
 
 ## Peruánská verze
+
+Od 28. 12. 2026 vypnutá: `/peru` i `?from=peru` vedou na anglickou verzi
+nejbližší cesty se značkou `?od=peru`. Níž je popis, jak fungovala.
 
 `journey.curadafloresta.org/peru` (přesměruje se přes `_redirects`) a
 `?from=peru` (z hlavní adresy přesměruje na `/december/`; QR na peruánských letácích a deckách) otevřou variantu pro

@@ -13,6 +13,7 @@ Ceny v anglictine jsou v dolarech, protoze tak je ma anglicka brozura.
 PROGRAM = ["u1", "u2", "u3", "u4", "u5", "u6"]
 
 CS = {
+    "hero.meta": "3. až 19. 2. 2027 · řeka Jordão, Acre · nejvýš 8 lidí",
     "ceka.lazen.p": "Dostaneme lázeň z bylin z džungle, která nám pomůže smýt starou energii.",
     "ceka.ceremonie.h": "Tradiční ceremonie",
     "ceka.ceremonie.p": "Zúčastníme se tradičních ceremonií Huni Kuin. Účast je vždy dobrovolná.",
@@ -304,6 +305,7 @@ CS = {
 }
 
 EN = {
+    "hero.meta": "3 to 19 Feb 2027 · Jordão river, Acre · 8 people at most",
     "ceka.lazen.p": "We'll receive a bath of jungle herbs to help us wash away old energy.",
     "ceka.ceremonie.h": "Traditional ceremonies",
     "ceka.ceremonie.p": "We'll take part in traditional Huni Kuin ceremonies. Taking part is always voluntary.",

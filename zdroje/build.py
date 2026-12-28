@@ -181,10 +181,11 @@ WA = "420734490078"
 # Od 21. 12. 2026 je na hlavni adrese unor a prosinec bydli v december/.
 ADRESA = "https://journey.curadafloresta.org/" + ("" if VYPRAVA == "unor" else "december/")
 
-# Vytistene peruanske QR kody vedou na hlavni adresu s ?from=peru. Ta verze je
-# soucasti prosincove stranky a _redirects podle parametru presmerovat neumi.
+# Vytistene peruanske QR kody vedou na hlavni adresu s ?from=peru. Peruanska
+# verze patrila k prosincove ceste a skoncila s ni, texty by tu byly prosincove.
+# Parametr se proto vymeni za anglictinu a znacku zdroje.
 PRESMERUJ_PERU = """<script>
-if (/[?&]from=peru\\b/.test(location.search)) location.replace("/december/" + location.search + location.hash);
+if (/[?&]from=peru\\b/.test(location.search)) location.replace("/?lang=en&od=peru" + location.hash);
 </script>
 """ if VYPRAVA == "unor" else ""
 HRA = "https://cesta.curadafloresta.org/hra/"
