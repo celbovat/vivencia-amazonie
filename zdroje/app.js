@@ -1172,6 +1172,14 @@
 
     /* Přihláška jde na /api/prihlaska, odtud ji Pages Function pošle přes Brevo.
        Stejně jako na pobyt.curadafloresta.org. */
+    /* Značka kampaně z ?od= v adrese, ať je i v mailu s přihláškou vidět,
+       odkud člověk přišel. Bez značky zůstane prázdná. */
+    function znackaOdkazu() {
+      try {
+        return (new URLSearchParams(location.search).get("od") || "").slice(0, 32);
+      } catch (e) { return ""; }
+    }
+
     var b1 = $("#poslat-mail");
 
     function vypadek(d, puvodni) {
@@ -1195,6 +1203,7 @@
         body: JSON.stringify({
           jmeno: d.jmeno, mail: d.mail, telefon: d.tel, vzkaz: d.zprava,
           hloubka: d.hloubka, jazyk: jazyk, firma: d.past,
+          od: znackaOdkazu(),
           odkud: PERU ? "peru" : ""
         })
       }).then(function (r) {

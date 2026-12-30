@@ -52,6 +52,9 @@ export function sestavZpravu(telo) {
   // Z peruánské varianty stránky (/peru, ?from=peru): jede z Puerto Maldonado.
   const zPeru = orez(telo.odkud, 10) === 'peru';
 
+  // Značka kampaně z ?od= v adrese, stejný tvar jako SOURCE v zajem.js.
+  const od = orez(telo.od, 32).toLowerCase().replace(/[^a-z0-9_-]/g, '');
+
   const termin = terminZ(telo);
   const radky = [['Jméno', jmeno], ['E-mail', mail]];
   if (termin) radky.unshift(['Termín', termin.popis]);
@@ -59,6 +62,7 @@ export function sestavZpravu(telo) {
   radky.push(['Hãpaya / Huni Meka', telo.hloubka ? 'ano' : 'ne']);
   radky.push(['Přihláška vyplněna', anglicky ? 'anglicky' : 'česky']);
   if (zPeru) radky.push(['Odkud', 'z Peru, peruánská verze stránky (start v Puerto Maldonado)']);
+  if (od) radky.push(['Přes odkaz', od]);
 
   const text = radky.map(([k, v]) => `${k}: ${v}`).join('\n')
     + (vzkaz ? `\n\nVzkaz:\n${vzkaz}` : '');
